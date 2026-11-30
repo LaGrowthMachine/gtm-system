@@ -6,7 +6,7 @@
 At the **end of a mode 1, 4 or 5 run only**, never at load time, check whether a
 reply-writing skill is installed and offer to wire it to the playbook.
 
-1. Glob `**/reply-draft-assistant/SKILL.md` across the agent's skills directories.
+1. Glob `**/reply-draft-assistant/SUBSKILL.md` across the agent's skills directories.
 2. If absent, Glob `**/SKILL.md` (cap 60), read **frontmatter only**, keep those whose
    `description` shows reply-writing intent (`draft` + `reply`, `respond to`, `inbox`), and
    name at most three.

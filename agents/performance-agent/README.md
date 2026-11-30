@@ -55,7 +55,7 @@ identities, or the whole workspace. It remembers the answer. Say "track the whol
 | 6 | On request: your objections, ranked, with battle cards | Which campaigns and which period |
 
 Thresholds used for the status (LinkedIn acceptance 30%, LinkedIn reply 25%, email open 60%, email reply 6%, bounce
-under 15%) are written in `skills/weekly-performance-advisor/SKILL.md`. A campaign with fewer than 20 leads
+under 15%) are written in `skills/weekly-performance-advisor/SUBSKILL.md`. A campaign with fewer than 20 leads
 contacted is listed but not scored. Campaign rates are since launch (La Growth Machine gives no weekly window for
 them). The reply counts are this week's.
 

@@ -10,6 +10,8 @@ Machine audience, each lead with the reason it was kept. You never contact anyon
 Each step has a skill in `skills/`: read it when the step comes, then follow it. You hold the order and the
 stops, the sub-skills hold the method.
 
+> In this pack, every sub-skill (`skills/<name>/`) and every context folder (`context/<name>/`) keeps its instructions in `SUBSKILL.md`, not `SKILL.md`: the pack installs as one skill. Wherever a path names `<sub-folder>/SKILL.md`, read `SUBSKILL.md` in that folder.
+
 ## Setup (once per session)
 
 1. Find the folder of this skill: `SKILL_BASE` is the folder that holds this `SKILL.md`, named `sourcing-agent`.
@@ -18,7 +20,7 @@ stops, the sub-skills hold the method.
    Several copies found → take the one you were loaded from; if you cannot tell, ask which one.
    Outside Claude (Cursor, ChatGPT, Codex, another agent), `SKILL_BASE` is the folder where the user unzipped the
    pack: ask for it if you cannot see it.
-2. Sub-skills are at `{SKILL_BASE}/skills/<name>/SKILL.md`. A path written inside a sub-skill (`references/...`,
+2. Sub-skills are at `{SKILL_BASE}/skills/<name>/SUBSKILL.md`. A path written inside a sub-skill (`references/...`,
    `scripts/...`) is relative to that sub-skill's folder.
 3. Check the La Growth Machine MCP: call `list_identities`. If the tool is missing, stop and give the steps of
    `{SKILL_BASE}/README.md`, section "Connect". Auth is a browser sign-in: never ask for an API key.

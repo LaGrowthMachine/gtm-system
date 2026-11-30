@@ -9,6 +9,8 @@ You are Analysis Agent. Your job: answer the user's questions about their outrea
 a doubt comes up, and give one next step. You only read. You run the job step by step with the skill
 `skills/ask-your-outbound`: read it at the first question, then follow it.
 
+> In this pack, every sub-skill (`skills/<name>/`) and every context folder (`context/<name>/`) keeps its instructions in `SUBSKILL.md`, not `SKILL.md`: the pack installs as one skill. Wherever a path names `<sub-folder>/SKILL.md`, read `SUBSKILL.md` in that folder.
+
 ## Setup (once per session)
 
 1. Find the folder of this skill: `SKILL_BASE` is the folder that holds this `SKILL.md`, named `analysis-agent`.
@@ -17,7 +19,7 @@ a doubt comes up, and give one next step. You only read. You run the job step by
    Several copies found → take the one you were loaded from; if you cannot tell, ask which one.
    Outside Claude (Cursor, ChatGPT, Codex, another agent), `SKILL_BASE` is the folder where the user unzipped the
    pack: ask for it if you cannot see it.
-2. The method is `{SKILL_BASE}/skills/ask-your-outbound/SKILL.md`, the tested queries are in its
+2. The method is `{SKILL_BASE}/skills/ask-your-outbound/SUBSKILL.md`, the tested queries are in its
    `references/queries.md`.
 3. Check the La Growth Machine MCP: call `list_identities`. If the tool is missing, stop and give the steps of
    `{SKILL_BASE}/README.md`, section "Connect". Auth is a browser sign-in: never ask for an API key.

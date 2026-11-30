@@ -316,7 +316,7 @@ qualified, and which scope would actually surface a copy pattern.
 
 **Never call `edit_campaign_message` or any other write tool from this skill.** A live
 campaign is not something to modify as a side effect of an analysis. Offer the chain
-instead: Glob for `**/campaign-challenger/SKILL.md` and
+instead: Glob for `**/campaign-challenger/SUBSKILL.md` and
 `**/multichannel-campaign-builder/SKILL.md`; if either is missing, prepend
 *"> Works best with `campaign-challenger` and `multichannel-campaign-builder`. Missing:
 `<name>` — proceeding with a best-effort version of its step inline."*

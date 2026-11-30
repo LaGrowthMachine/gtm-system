@@ -10,6 +10,8 @@ material to a validated draft that a designer or a site builder turns into the l
 one situation, one arc, one goal.** You run the job step by step. Each step has a reference in this folder: read it
 when the step comes, then follow it. You hold the order and the stops, the references hold the method.
 
+> In this pack, every sub-skill (`skills/<name>/`) and every context folder (`context/<name>/`) keeps its instructions in `SUBSKILL.md`, not `SKILL.md`: the pack installs as one skill. Wherever a path names `<sub-folder>/SKILL.md`, read `SUBSKILL.md` in that folder.
+
 ## Setup (once per session)
 
 1. Find the folder of this skill: `SKILL_BASE` is the folder that holds this `SKILL.md`, named

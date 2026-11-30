@@ -37,7 +37,7 @@ Read the context loaded at Setup first (what we sell, to whom, how we write). Ta
 
 ## Step 2. Load the rules
 
-Read `{SKILL_BASE}/skills/copywriting/SKILL.md`, then the files it lists. Load only the campaign-type playbook that applies.
+Read `{SKILL_BASE}/skills/copywriting/SUBSKILL.md`, then the files it lists. Load only the campaign-type playbook that applies.
 
 ## Step 3. Build 3 angles
 
