@@ -4,7 +4,7 @@
 
 Source your next list, turn a LinkedIn post's engagers into a campaign, write multichannel LinkedIn and email campaigns, pressure-test them against what already converted, rank your live campaigns by revenue, and handle every reply. Each skill works on its own with any stack. Connect the **La Growth Machine** MCP and Claude acts inside your workspace: it imports audiences, pulls your inbox, and sends your replies. Free, open source, MIT licensed.
 
-[Browse skills](#catalog) · [Quick start](#install-everything-in-one-command) · [Skills library](https://lagrowthmachine.com/claude-skills/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-skills-library) · [MCP server](https://lagrowthmachine.com/mcp/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-mcp) · [MCP Toolkit](https://lagrowthmachine.com/mcp-toolkit/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-mcp-toolkit) · Built by [La Growth Machine](https://lagrowthmachine.com/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-brand)
+[Browse skills](#skills) · [Quick start](#install-everything-in-one-command) · [Skills library](https://lagrowthmachine.com/claude-skills/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-skills-library) · [MCP server](https://lagrowthmachine.com/mcp/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-mcp) · [MCP Toolkit](https://lagrowthmachine.com/mcp-toolkit/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-mcp-toolkit) · Built by [La Growth Machine](https://lagrowthmachine.com/?utm_source=github&utm_medium=readme&utm_campaign=github-gtm-skills-library&utm_content=hero-brand)
 
 ---
 
@@ -17,50 +17,41 @@ Source your next list, turn a LinkedIn post's engagers into a campaign, write mu
 
 ## Agents
 
-Each agent is one skill that runs a whole job, with the skills it needs inside its folder. Install one agent and you
-get the job done end to end. They work in Claude (claude.ai, the desktop app, Cowork), Claude Code, Cursor, Codex and
-any agent that reads a `SKILL.md`. On the first run, each agent asks what you sell and to whom (`context/offer.md`).
+An agent works inside the La Growth Machine app and waits for your green light. There is nothing to install.
 
 | Agent | What it does |
 |---|---|
-| [Outreach Agent](agents/outreach-agent/SKILL.md) | Takes your leads from any source (an audience, a Sales Navigator search, a post's engagers, an event, a CSV or Clay list) and your offer, keeps the ones that fit, picks LinkedIn, email or both, writes a message for each lead and builds the campaign as a draft in La Growth Machine. You launch. |
-| [Sourcing Agent](agents/sourcing-agent/SKILL.md) | Finds the right people from a search, a post, a list or the yeses of a past campaign, reads every profile and keeps the matches with a reason, in an audience ready for your next campaign. Contacts nobody. |
-| [Performance Agent](agents/performance-agent/SKILL.md) | Every Monday: your campaigns on target, to watch or to fix, the replies to answer first, the threads to decide, and the first fix with the weak step already rewritten. |
-| [Analysis Agent](agents/analysis-agent/SKILL.md) | Answers any question on your full outreach history with your numbers and one next step. Read-only. Needs the La Growth Machine Ultimate plan or a trial. |
-| [Hiring Signal Agent](agents/hiring-signal-agent/SKILL.md) | Finds the companies hiring for the roles you watch, the person who owns the hire, and writes each message from the job post. Uses Apify for the job posts. |
-| [Landing Page Builder](agents/landing-page-builder/SKILL.md) | Builds the message, the narrative arc, the structure and the copy of a landing page, then an HTML draft for your designer or site builder. |
+| [Reply Agent](agents/reply-agent/README.md) (beta) | Drafts an answer for every lead who replies, on LinkedIn and email. You approve, it learns. Runs on your La Growth Machine account, on the Pro and Ultimate plans. |
 
-## Catalog
+## Skills
 
-The standalone skills are organized into 4 categories, mirroring the GTM motion.
+Each skill is one `SKILL.md` that runs a whole job, with what it needs inside its folder. They work in Claude
+(claude.ai, the desktop app, Cowork), Claude Code, Cursor, Codex and any AI assistant that reads a `SKILL.md`.
 
-### Fuel my pipeline
-Sourcing, list building, ICP — keeping the lead reservoir full.
+### LGM Skills
 
-| Skill | Type | What it does |
+They act in your La Growth Machine workspace through the MCP, so they need a La Growth Machine account: included in
+Pro, Ultimate and the free trial, add-on on Basic. On the first run, each one asks what you sell and to whom
+(`context/offer.md`).
+
+| Skill | Category | What it does |
 |---|---|---|
-| [won-deal-icp-finder](skills/fuel-my-pipeline/won-deal-icp-finder/SKILL.md) | use-case | Audit your biggest closed-won deals to find your proven ICP and a look-alike target list |
-| [outreach-icp-finder](skills/fuel-my-pipeline/outreach-icp-finder/SKILL.md) | use-case | Find your proven ICP from the outreach you already ran — who actually replies and shows interest, who to stop contacting — from La Growth Machine or any outreach tool's export |
+| [Sourcing skill](skills/sourcing-skill/SKILL.md) | Fuel my pipeline | Finds the right people from a search, a post, a list or the yeses of a past campaign, reads every profile and keeps the matches with a reason, in an audience ready for your next campaign. Contacts nobody. |
+| [Hiring Signal skill](skills/hiring-signal-skill/SKILL.md) | Fuel my pipeline | Finds the companies hiring for the roles you watch and the person who owns the hire, then writes each message from the job post. Uses Apify for the job posts. |
+| [Outreach skill](skills/outreach-skill/SKILL.md) | Get qualified meetings | Takes your leads from any source and your offer, keeps the ones that fit, picks LinkedIn, email or both, writes a message for each lead and builds the campaign as a draft in La Growth Machine. You launch. |
+| [Performance skill](skills/performance-skill/SKILL.md) | Get qualified meetings | Every Monday, your campaigns on target, to watch or to fix, the replies to answer first and the first fix with the weak step already rewritten. |
+| [Analysis skill](skills/analysis-skill/SKILL.md) | Get qualified meetings | Answers any question on your full outreach history with your numbers and one next step. Read-only. Needs the Ultimate plan or a free trial. |
+| [Nurture skill](skills/nurture-skill/SKILL.md) | Catch every opportunity | Re-opens the "not now" replies with the right content. Matches each lead with your own case studies and articles, writes it onto the lead and fills a 6-week nurture campaign. Also works from any outreach tool's CSV. |
 
-### Get qualified meetings
-Campaigns, copywriting, sequences — what converts into meetings.
+### Standalone skills
 
-| Skill | Type | What it does |
+They work on their own, with any stack.
+
+| Skill | Category | What it does |
 |---|---|---|
-| [campaign-impact-analyzer](skills/get-qualified-meetings/campaign-impact-analyzer/SKILL.md) | use-case | Rank campaigns by real revenue impact — cross-references LGM campaigns with HubSpot deals |
-| [team-performance-dashboard](skills/get-qualified-meetings/team-performance-dashboard/SKILL.md) | use-case | Rank each sender on reply rate, your success event and conversion, surface hot leads going cold, and clone your best reps' campaigns across the team |
-
-### Catch opportunities
-Reply handling, intent detection — not letting opportunities go cold.
-
-| Skill | Type | What it does |
-|---|---|---|
-| [outbound-nurture-engine](skills/catch-opportunities/outbound-nurture-engine/SKILL.md) | use-case | Nurture the replies you did not convert yet (not now, vague, went quiet): match each lead with your own content, write it onto the lead, and fill a 6-week nurture campaign in LGM |
-
-### Secure my channels
-Channel health, deliverability, identities — protecting the outbound engine.
-
-*Coming soon.*
+| [won-deal-icp-finder](skills/won-deal-icp-finder/SKILL.md) | Fuel my pipeline | Audit your biggest closed-won deals to find your proven ICP and a look-alike target list |
+| [outreach-icp-finder](skills/outreach-icp-finder/SKILL.md) | Fuel my pipeline | Find your proven ICP from the outreach you already ran: who replies and shows interest, who to stop contacting. From La Growth Machine or any outreach tool's export |
+| [landing-page-builder](skills/landing-page-builder/SKILL.md) | Get qualified meetings | Builds the message, the narrative arc, the structure and the copy of a landing page, then an HTML draft for your designer or site builder |
 
 ---
 
@@ -74,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/LaGrowthMachine/gtm-system/main/ins
 
 This installs:
 
-- **The GTM agents and skills** — for Claude Code, Cursor, and Codex (`skills.sh.json` points the installer to `agents/`; the skills inside an agent install with it, never on their own) (via the [Vercel Labs `skills`](https://github.com/vercel-labs/skills) CLI under the hood)
+- **The GTM skills** — for Claude Code, Cursor, and Codex (`skills.sh.json` points the installer to `skills/`; the sub-skills inside a skill install with it, never on their own) (via the [Vercel Labs `skills`](https://github.com/vercel-labs/skills) CLI under the hood)
 - **The LGM MCP** — registered with Claude Code via `claude mcp add --scope user --transport http` (user scope → config stored in `~/.claude.json`, available in every project). No API key to copy: on first use a browser tab opens to sign in to La Growth Machine (OAuth). New to LGM? You can create a free account from that tab.
 
 The script is idempotent — re-running it is safe. Want to review before running?
@@ -96,11 +87,11 @@ sh lgm-install.sh
 If you only need a specific skill (no MCP), use the [Vercel Labs `skills`](https://github.com/vercel-labs/skills) CLI directly:
 
 ```bash
-npx skills add LaGrowthMachine/gtm-system/agents/sourcing-agent
-npx skills add LaGrowthMachine/gtm-system/skills/fuel-my-pipeline/won-deal-icp-finder
+npx skills add LaGrowthMachine/gtm-system/skills/sourcing-skill
+npx skills add LaGrowthMachine/gtm-system/skills/won-deal-icp-finder
 ```
 
-Replace the path with any agent or skill above. Add `-g` for a global install. Works with Claude Code, Cursor, Codex, Amp + 30 other agents.
+Replace the path with any skill above. Add `-g` for a global install. Works with Claude Code, Cursor, Codex, Amp + 30 other agents.
 
 ### Manual install
 
@@ -109,7 +100,7 @@ Clone the repo and copy the skill folder yourself:
 ```bash
 git clone https://github.com/LaGrowthMachine/gtm-system.git
 cd gtm-system
-cp -r agents/sourcing-agent ~/.claude/skills/
+cp -r skills/sourcing-skill ~/.claude/skills/
 ```
 
 ### LGM MCP on Claude.ai (web)
@@ -118,7 +109,7 @@ Claude.ai accepts HTTP MCP connectors natively. Add the LGM MCP manually:
 
 > Settings → Connectors → Add custom connector → `https://mcp.lagrowthmachine.com`
 
-Then upload an agent's folder (zipped) as a skill and ask Claude, e.g. *"Find RevOps leaders in EMEA SaaS and build me an audience."*
+Then upload a skill's folder (zipped) and ask Claude, e.g. *"Find RevOps leaders in EMEA SaaS and build me an audience."*
 
 ---
 
@@ -130,11 +121,9 @@ These skills work with any outreach stack. Install the **LGM MCP** to execute th
 
 | Skill | Without LGM MCP | With LGM MCP |
 |---|---|---|
-| The agents | Not usable: they act in your La Growth Machine workspace | Read, sort, write and build campaigns, always waiting for your go before anything goes out |
+| The LGM Skills | Not usable: they act in your La Growth Machine workspace | Read, sort, write and build campaigns, always waiting for your go before anything goes out |
 | won-deal-icp-finder | Works on a HubSpot export you paste | Pulls deals live, attribution clean |
 | outreach-icp-finder | Works on a CSV export from any outreach tool | Pulls campaign outcomes, lead attributes and real reply threads live, then turns the ICP into an audience |
-| campaign-impact-analyzer | Works on pasted campaigns and deals | Cross-references LGM campaigns with HubSpot deals in one click |
-| team-performance-dashboard | Needs the LGM MCP — the dashboard is built from live LGM data | Ranks every rep on reply rate, your success event and conversion from live data, with per-rep coaching |
 
 ### Connect the MCP
 
