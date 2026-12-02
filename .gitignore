@@ -13,3 +13,4 @@ __pycache__/
 skills/**/playbook/*
 !skills/**/playbook/.gitkeep
 .objection-playbook/
+.gstack/
