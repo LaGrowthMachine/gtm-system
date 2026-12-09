@@ -21,7 +21,7 @@ An agent works inside the La Growth Machine app and waits for your green light. 
 
 | Agent | What it does |
 |---|---|
-| [Reply Agent](agents/reply-agent/README.md) (beta) | Drafts an answer for every lead who replies, on LinkedIn and email. You approve, it learns. Runs on your La Growth Machine account, on the Pro and Ultimate plans. |
+| [Reply Agent](agents/reply-agent/README.md) (beta) | Drafts an answer for every lead who replies, on LinkedIn and email. You approve, it learns. Runs on your La Growth Machine account. |
 
 ## Skills
 
@@ -30,8 +30,7 @@ Each skill is one `SKILL.md` that runs a whole job, with what it needs inside it
 
 ### LGM Skills
 
-They act in your La Growth Machine workspace through the MCP, so they need a La Growth Machine account: included in
-Pro, Ultimate and the free trial, add-on on Basic. On the first run, each one asks what you sell and to whom
+They act in your La Growth Machine workspace through the MCP, so they need a La Growth Machine account. On the first run, each one asks what you sell and to whom
 (`context/offer.md`).
 
 | Skill | Category | What it does |
@@ -40,7 +39,7 @@ Pro, Ultimate and the free trial, add-on on Basic. On the first run, each one as
 | [Hiring Signal skill](skills/hiring-signal-skill/SKILL.md) | Fuel my pipeline | Finds the companies hiring for the roles you watch and the person who owns the hire, then writes each message from the job post. Uses Apify for the job posts. |
 | [Outreach skill](skills/outreach-skill/SKILL.md) | Get qualified meetings | Takes your leads from any source and your offer, keeps the ones that fit, picks LinkedIn, email or both, writes a message for each lead and builds the campaign as a draft in La Growth Machine. You launch. |
 | [Performance skill](skills/performance-skill/SKILL.md) | Get qualified meetings | Every Monday, your campaigns on target, to watch or to fix, the replies to answer first and the first fix with the weak step already rewritten. |
-| [Analysis skill](skills/analysis-skill/SKILL.md) | Get qualified meetings | Answers any question on your full outreach history with your numbers and one next step. Read-only. Needs the Ultimate plan or a free trial. |
+| [Analysis skill](skills/analysis-skill/SKILL.md) | Get qualified meetings | Answers any question on your full outreach history with your numbers and one next step. Read-only. |
 | [Nurture skill](skills/nurture-skill/SKILL.md) | Catch every opportunity | Re-opens the "not now" replies with the right content. Matches each lead with your own case studies and articles, writes it onto the lead and fills a 6-week nurture campaign. Also works from any outreach tool's CSV. |
 
 ### Standalone skills
