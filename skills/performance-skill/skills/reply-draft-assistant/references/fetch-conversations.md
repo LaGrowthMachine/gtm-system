@@ -19,7 +19,7 @@ get_conversations_to_reply(limit, identityIds?, since?)   # lead spoke last, thr
 
 Other inbox entry points:
 - `get_unread_conversations` — unread threads (read = false).
-- `search_conversations` — full-power filter (free-text `q`, by `campaignIds`, `lastMessageType` EMAIL/LINKEDIN, `leadReplied`, date windows, `status`…). Use for "the replies on campaign X" or "the conversation about Acme".
+- `search_conversations` — full-power filter (free-text `q`, by `campaignIds`, `lastMessageType` EMAIL/PROFESSIONAL_SOCIAL_NETWORK, `leadReplied`, date windows, `status`…). Use for "the replies on campaign X" or "the conversation about Acme".
 
 These return **ids + metadata only — no lead name, no message text.** Hydrate every kept conversation with `get_conversation_messages(conversationId)` for the full thread.
 
@@ -35,7 +35,7 @@ The entry point is **a campaign name (or campaign ID)** — never an inbox link.
 list_campaigns(search="<campaign name>")
    → campaign.audience.id          (audienceId)
    → campaign.identity.id          (identityId  — the sending identity)
-   → campaign.launchedByMemberId   (memberId    — used by send_linkedin_message)
+   → campaign.launchedByMemberId   (memberId    — used by send_message)
 
 get_audience_leads(audienceId, limit=100, skip=…)     # paginate until you've covered audience.size
    → each lead: id, firstname, lastname, company, jobTitle, status
@@ -70,7 +70,7 @@ For each conversation you keep, produce the classification record from `classifi
 { ...classification record..., lead_name, lead_id, conversation_id, identity_id, channel }
 ```
 
-- **LinkedIn send** (`send_linkedin_message`) needs `identityId` + `memberId` + `leadId` + `message`. `memberId` comes from `list_members` (auto if a single member; in campaign mode use the campaign's `launchedByMemberId`; otherwise ask which member).
-- **Email send** (`send_email_message`) needs `identityId` + `leadId` + `text` + `html` + `replyInLastThread: true` (to reply inside the existing thread).
+- **LinkedIn send** (`send_message`, `channel: "PROFESSIONAL_SOCIAL_NETWORK"`) needs `identityId` + `memberId` + `leadId` + `message`. `memberId` comes from `list_members` (auto if a single member; in campaign mode use the campaign's `launchedByMemberId`; otherwise ask which member).
+- **Email send** (`send_message`, `channel: "EMAIL"`) needs `identityId` + `leadId` + `message` + `html` + `replyInLastThread: true` (to reply inside the existing thread).
 
 The conversation already exists (we're replying), so the native send threads correctly.

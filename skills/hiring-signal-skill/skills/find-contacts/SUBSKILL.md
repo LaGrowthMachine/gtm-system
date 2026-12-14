@@ -48,7 +48,7 @@ import, this is not a push: the working audience belongs to no campaign.
 Otherwise try the tools in this order and stop when one gives a usable answer.
 
 1. **A Sales Navigator search** on the company and the titles, imported as an audience with the La Growth Machine MCP
-   (`create_audience_from_linkedin_url`). **This import is allowed and expected.** It creates the people as leads
+   (`create_audience_from_url`). **This import is allowed and expected.** It creates the people as leads
    in a working audience that no campaign uses, so nobody receives anything. It is not a push. Do not skip it
    because a brief says "do not push" or "do not create leads in the campaign": only skip it when the human says
    not to import. The tools below cost more and find less.

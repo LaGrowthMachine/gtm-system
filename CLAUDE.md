@@ -32,10 +32,10 @@ Once the MCP is connected and skills are installed, two layers work together.
 The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, no tab switching. Tools are exposed under the namespace `mcp__LaGrowthMachine__*`.
 
 **Audiences & leads**
-- `list_audiences` — list every audience with id, name and lead count; the way to resolve an audience id by name (e.g. right after `create_audience_from_linkedin_url`, which returns no id)
+- `list_audiences` — list every audience with id, name and lead count; the way to resolve an audience id by name (e.g. right after `create_audience_from_url`, which returns no id)
 - `get_audience` — fetch an existing audience by ID (details, size, import status)
 - `get_audience_leads` — list all leads in an audience, full record (paginated with `skip`, 100 max per page)
-- `create_audience_from_linkedin_url` — create or populate an audience (by name) from a LinkedIn / Sales Navigator search URL, a post's engagers, or an event's attendees; needs an `identityId` from `list_identities`; async
+- `create_audience_from_url` — create or populate an audience (by name) from a LinkedIn / Sales Navigator search URL, a post's engagers, or an event's attendees; needs an `identityId` from `list_identities`; async
 - `create_lead` — create or update (upsert) a lead and attach it to an audience
 - `enrich_lead` — find a lead's pro email and/or refresh LinkedIn fields; spends credits, confirm-gated
 - `get_enrich_result` — poll an enrichment request started by `enrich_lead`
@@ -48,8 +48,13 @@ The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, n
 - `get_campaign_steps` — fetch the sequence structure (steps, channel, order, whether a message is attached)
 
 **Campaigns — build / edit**
+- `get_sequence_graph_guide` — how to write a sequence graph (bricks, arrows, delays); read it before building one
+- `create_campaign_with_sequence` — create a draft campaign from a sequence graph (Pro, Ultimate and trial; on Basic it is refused, duplicate instead)
+- `validate_campaign_sequence` — check a graph before creating the campaign
+- `get_campaign_sequence` / `replace_campaign_sequence` — read the graph of a campaign, replace the graph of a draft (needs `expectedSequenceModifiedAt`)
 - `duplicate_campaign` — clone an existing campaign into a draft as the starting point for a new one
-- `add_campaign_step_message` — add a message to an empty step of a draft campaign
+- `add_campaign_step_message` — write the message, the invitation note or the call script of a step (`overwrite: true` to replace)
+- `set_campaign_language` / `set_campaign_identity` — set the language or the identity of a draft
 - `edit_campaign_message` — edit an existing message in a campaign
 - `rename_campaign` — rename a campaign (unique name)
 - `set_campaign_audience` — assign or change the audience of a campaign that has not started yet (`audienceId` from `list_audiences`)
@@ -68,8 +73,7 @@ The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, n
 - `search_conversations` — search the inbox by keyword, lead, campaign, audience, channel, status, dates
 
 **Inbox / conversations — actions**
-- `send_email_message` — send an email (new thread or reply); actually sends, confirm first
-- `send_linkedin_message` — send a LinkedIn text or voice message (needs `identityId` + `memberId`); actually sends, confirm first
+- `send_message` — send a message, `channel` `PROFESSIONAL_SOCIAL_NETWORK` (LinkedIn text or voice, needs `identityId` + `memberId`) or `EMAIL` (new thread or reply, the body goes in `message`); actually sends, confirm first
 - `snooze_conversation` / `unsnooze_conversation` — snooze a thread for later
 - `archive_conversation` / `unarchive_conversation` — archive / restore a thread
 
@@ -79,8 +83,8 @@ The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, n
 - `list_identities` — list all identities (LinkedIn accounts, email accounts) (source of `identityId`)
 - `save_identity_preference` — save tone / language / style preferences for an identity's AI-generated content
 
-**LinkedIn**
-- `get_linkedin_post` — fetch a LinkedIn post's content, author and reactions from its URL
+**Posts**
+- `enrich_post` — fetch a LinkedIn post's content, author and reactions from its URL
 
 **BigQuery**
 - `ask_your_outbound` — run a read-only BigQuery SELECT over the workspace's activity logs (one row = one campaign action per lead); always filter on the `date` partition
@@ -105,7 +109,12 @@ The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, n
 
 - `won-deal-icp-finder` — audit your biggest closed-won deals to find your proven ICP and a look-alike target list
 - `outreach-icp-finder` — find your proven ICP from the outreach you already ran (who replies and shows interest, who to stop contacting), from LGM data or any outreach tool's CSV export
-- `landing-page-builder` — the arc, the structure and the copy of a landing page, then an HTML draft
+- `sales-nav-search-builder` — a plain-language ICP into a precise Sales Navigator search URL (also inside `sourcing-skill`)
+- `post-to-campaign` — a LinkedIn post's engagers into one audience and a draft campaign written from the post (also inside `outreach-skill`)
+- `multichannel-campaign-builder` — a full LinkedIn and email sequence from a brief, built as a draft campaign with the MCP (also inside `outreach-skill`)
+- `campaign-challenger` — benchmark a campaign against the user's history (12-dimension score, top 3 fixes), or rank every campaign by the pipeline it drove with HubSpot (also inside `performance-skill`)
+- `reply-draft-assistant` — draft the answer to each reply and send it on approval (also inside `performance-skill`; the Reply Agent does it in the app)
+- `objection-analyzer` — the objections in the replies, how each was handled, the battle cards (also inside `performance-skill`)
 
 ---
 
@@ -121,14 +130,14 @@ Suggest one of these depending on what the user wants to do:
 | Find their proven ICP from deals | Use `won-deal-icp-finder` |
 | Find their proven ICP from replies / engagement | Use `outreach-icp-finder` |
 | Write a campaign from scratch | Use `outreach-skill` |
-| Pressure-test a campaign before launch | Use `performance-skill` |
+| Pressure-test a campaign before launch | Use `campaign-challenger` (or `performance-skill` for the weekly review) |
+| Rank campaigns by the deals they drove | Use `campaign-challenger` (with a HubSpot MCP) |
 | See what to do this week / campaign health | Use `performance-skill` |
 | Handle or draft replies to their inbox | Use `performance-skill`, or Reply Agent in the app |
 | Know which objections the team gets, and how to handle them | Use `performance-skill` |
 | Nurture the leads who said not now, or went quiet after replying | Use `nurture-skill` |
 | Ask any question on their outreach history | Use `analysis-skill` |
 | Reach companies hiring for a role | Use `hiring-signal-skill` |
-| Build a landing page | Use `landing-page-builder` |
 | Pull live campaign data ad hoc | Call the MCP directly (e.g. `list_campaigns`, `get_campaign_stats`) |
 | Run a custom analytics query | Call the BigQuery tools (`ask_your_outbound`, `get_bigquery_logs_guide`) |
 

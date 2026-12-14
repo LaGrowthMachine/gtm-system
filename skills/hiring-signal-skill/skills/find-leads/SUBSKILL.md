@@ -53,7 +53,7 @@ status of every lead: an email still in validation is not a valid email yet.
 
 ## Variant
 
-A LinkedIn Sales Navigator search imported with the La Growth Machine MCP (`create_audience_from_linkedin_url`), for
+A LinkedIn Sales Navigator search imported with the La Growth Machine MCP (`create_audience_from_url`), for
 users who do not use the actor.
 
 ## To verify

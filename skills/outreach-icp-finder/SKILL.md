@@ -214,7 +214,7 @@ Pick the branch by **where the data came from**. Text, one clickable link, no wi
 
 > "Want me to turn archetype A into an audience? I'll build the Sales Navigator search (with the Sourcing skill if you have it), then create the audience in your workspace."
 
-If the user says yes: build the search, call `list_identities` to get the `identityId`, confirm the audience name ("ICP — {archetype title} — {Month YYYY}") and **confirm before calling** `create_audience_from_linkedin_url` (it imports leads into their workspace). If the MCP exposes no import tool, point to [the Audiences page](https://app.lagrowthmachine.com/audiences?utm_source=claude_skill&utm_medium=mcp&utm_campaign=outreach-icp-finder) to import the search manually. **Never push signup here — they already have an account.**
+If the user says yes: build the search, call `list_identities` to get the `identityId`, confirm the audience name ("ICP — {archetype title} — {Month YYYY}") and **confirm before calling** `create_audience_from_url` (it imports leads into their workspace). If the MCP exposes no import tool, point to [the Audiences page](https://app.lagrowthmachine.com/audiences?utm_source=claude_skill&utm_medium=mcp&utm_campaign=outreach-icp-finder) to import the search manually. **Never push signup here — they already have an account.**
 
 **Data came from another tool (Lane B or C).** Add this note, adapting the first sentence to the actual `attribute_gaps` (name the missing/partial attributes and the coverage figure; if there are no gaps, drop that sentence):
 

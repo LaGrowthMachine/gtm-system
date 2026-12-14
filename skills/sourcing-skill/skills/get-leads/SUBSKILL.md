@@ -45,7 +45,7 @@ another La Growth Machine skill, Sourcing skill, does it.
 
 `list_audiences` → find the audience by name (the list is long: search its name in the full text). Then
 `get_audience_leads` with `skip` (100 per page, `skip: 100` for page 2) and the fields the next steps need:
-`include: ["location", "industry", "shortBio", "companyUrl", "signal"]`. Add `proEmail` and `linkedinUrl` only when a
+`include: ["location", "industry", "shortBio", "companyUrl", "signal"]`. Add `proEmail` and `professionalSocialNetworkUrl` only when a
 later step needs them (choosing channels, writing to someone outside La Growth Machine): the leads keep their
 `leadId`, which is enough to add them to another audience.
 Fire the pages after the first one together. Read `total` on page 1.
@@ -60,7 +60,7 @@ an audience id, use `get_audience` with it rather than `list_audiences` again.
 
 ### LinkedIn search, post engagers, event attendees
 
-These go through `create_audience_from_linkedin_url`, into the audience chosen at Step 0. Importing into a new
+These go through `create_audience_from_url`, into the audience chosen at Step 0. Importing into a new
 audience that no campaign uses contacts nobody.
 
 1. The identity: the sender identity of the scope (`list_identities`). For an event, it must be registered to the
@@ -69,7 +69,7 @@ audience that no campaign uses contacts nobody.
 2. The name: for a new audience, propose one and confirm it with the user (the tool's description gives the
    recommended format), and check it does not exist yet: an existing audience would receive the leads. For an
    existing campaign fed straight, the exact name of its audience.
-3. For a post: ask likers, commenters or both (`linkedinPostCategory`: `like`, `comment`; both = two calls into the
+3. For a post: ask likers, commenters or both (`professionalSocialNetworkPostCategory`: `like`, `comment`; both = two calls into the
    same audience).
 4. Call it with `excludeContactedLeads: true` and **without** `autoImport`.
 5. The import runs in the background. It returns no id: find the audience with `list_audiences` and check `size`

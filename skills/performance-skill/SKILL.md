@@ -42,7 +42,7 @@ scope.
 ## Rules
 
 1. **Never launch a campaign** and never send a message without an explicit go in this conversation. Do not call
-   `launch_campaign` or `resume_campaign`. `send_linkedin_message` and `send_email_message` only for drafts the user
+   `launch_campaign` or `resume_campaign`. `send_message` only for drafts the user
    approved one by one.
 2. **Read-only by default.** The weekly run reads. It writes into La Growth Machine only after an answer of the
    user in this conversation: a lead status they decided (step 3), a fix they asked to apply (step 4, with
