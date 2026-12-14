@@ -24,7 +24,7 @@ What follows for a push:
 Not verified yet: the same test with a LinkedIn URL or an email as the identifier, `involvedCampaigns` on a lead that
 is in a campaign, the status values returned by `get_campaign`, `excludeContactedLeads` on a lead that was contacted.
 
-## Importing a search (`create_audience_from_linkedin_url`), 2026-11-17
+## Importing a search (`create_audience_from_url`), 2026-11-17
 
 | Fact | Result |
 |---|---|
@@ -56,7 +56,7 @@ is in a campaign, the status values returned by `get_campaign`, `excludeContacte
 | `get_enrich_result`, 2026-11-18 | Can stay pending for about 3 minutes. Wait and read again before deciding the email was not found. |
 | The email domain | It can differ from the website of the company (a site on one domain, the emails on another). Not a sign of a wrong match by itself. |
 | `remove_lead_from_audience` | Needs one identifier of the lead: an email, a LinkedIn URL or a CRM id. A lead that has none cannot be removed through the MCP. |
-| Adding a step, a delay or a condition | No tool does it. `add_campaign_step_message` fills an empty step that already exists. |
+| Adding a step, a delay or a condition | Until 2026-12-08 no tool did it. Since then: see the section below. |
 
 ## Building from a catalog template, 2026-11-25
 
@@ -68,4 +68,17 @@ is in a campaign, the status values returned by `get_campaign`, `excludeContacte
 | `get_campaign_steps` | Lists the message steps only. The LinkedIn invitation step is not listed and its note cannot be written |
 | `<var name="customAttribute1" default="..."/>` | Accepted: the default text is used when the lead has no value |
 | `get_campaign_stats` | Large payload: it carries the HTML of every step |
+
+## Creating a campaign from scratch, 2026-12-14 (from the tool descriptions, not tested yet)
+
+| Fact | Source |
+|---|---|
+| `create_campaign_with_sequence` creates a draft (READY) with its whole graph: steps, delays, conditions | Tool description and `get_sequence_graph_guide` |
+| Plans | Pro, Ultimate and the trial. On Basic the call is refused with a sentence to relay as is; `duplicate_campaign` stays possible (PMM Insight, cards MCP server and Sequence Builder) |
+| Not creatable | A/B steps, voice messages, X steps, webhooks, the "on reply" exits |
+| `validate_campaign_sequence` | Checks a graph without writing; lists every broken rule with a fix |
+| `replace_campaign_sequence` | Changes the graph of a draft only, with `expectedSequenceModifiedAt` from `get_campaign_sequence` |
+| `add_campaign_step_message` | Also writes the invitation note (LinkedIn Premium or Sales Navigator on the identity) and the call script (`script`, 1500 characters) |
+| `set_campaign_language`, `set_campaign_crm_sync` | The language (of the gender variables) and the CRM sync can now be set by the MCP |
+| `<var name="company"/>` | Refused: the variable is `companyName` |
 

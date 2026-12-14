@@ -50,7 +50,12 @@ They work on their own, with any stack.
 |---|---|---|
 | [won-deal-icp-finder](skills/won-deal-icp-finder/SKILL.md) | Fuel my pipeline | Audit your biggest closed-won deals to find your proven ICP and a look-alike target list |
 | [outreach-icp-finder](skills/outreach-icp-finder/SKILL.md) | Fuel my pipeline | Find your proven ICP from the outreach you already ran: who replies and shows interest, who to stop contacting. From La Growth Machine or any outreach tool's export |
-| [landing-page-builder](skills/landing-page-builder/SKILL.md) | Get qualified meetings | Builds the message, the narrative arc, the structure and the copy of a landing page, then an HTML draft for your designer or site builder |
+| [sales-nav-search-builder](skills/sales-nav-search-builder/SKILL.md) | Fuel my pipeline | Turns a plain-language ICP into a precise Sales Navigator search URL, with boolean strings, role normalization and noise exclusion |
+| [post-to-campaign](skills/post-to-campaign/SKILL.md) | Fuel my pipeline | Turns a LinkedIn post into a draft campaign: its likers and commenters in one audience, a sequence written from the post's idea |
+| [multichannel-campaign-builder](skills/multichannel-campaign-builder/SKILL.md) | Get qualified meetings | Writes a full LinkedIn and email sequence from a brief (3 angles, then every message) and can build it as a draft campaign |
+| [campaign-challenger](skills/campaign-challenger/SKILL.md) | Get qualified meetings | Benchmarks a campaign against your history with a 12-dimension score and the top 3 fixes, or ranks all your campaigns by the pipeline they drove (with HubSpot) |
+| [reply-draft-assistant](skills/reply-draft-assistant/SKILL.md) | Catch every opportunity | Drafts the answer to each reply from the full thread and sends it once you approve. The [Reply Agent](agents/reply-agent/README.md) does it for you in the app |
+| [objection-analyzer](skills/objection-analyzer/SKILL.md) | Catch every opportunity | Ranks the objections in your replies, grades how each was handled and writes the battle cards |
 
 ---
 
@@ -123,6 +128,12 @@ These skills work with any outreach stack. Install the **LGM MCP** to execute th
 | The LGM Skills | Not usable: they act in your La Growth Machine workspace | Read, sort, write and build campaigns, always waiting for your go before anything goes out |
 | won-deal-icp-finder | Works on a HubSpot export you paste | Pulls deals live, attribution clean |
 | outreach-icp-finder | Works on a CSV export from any outreach tool | Pulls campaign outcomes, lead attributes and real reply threads live, then turns the ICP into an audience |
+| sales-nav-search-builder | Gives you the search URL to paste | Imports the search into an audience |
+| post-to-campaign | Writes the sequence, ready to paste | Imports the post's engagers and builds the draft campaign |
+| multichannel-campaign-builder | Writes every message, ready to copy | Builds and fills the draft campaign |
+| campaign-challenger | Benchmarks a pasted campaign and pasted history | Pulls your campaigns, stats and copy live, applies the fixes in place |
+| reply-draft-assistant | Drafts the answer to a pasted thread | Reads your inbox and sends on your approval |
+| objection-analyzer | Works on pasted threads | Reads the reply threads of your campaigns live |
 
 ### Connect the MCP
 
@@ -169,15 +180,18 @@ The MCP exposes your La Growth Machine workspace to Claude. The skills above orc
 
 | Tool | What it does |
 |---|---|
+| `create_campaign_with_sequence` | Build a draft campaign from scratch: steps, delays and conditions, never launched (Pro, Ultimate and trial) |
+| `validate_campaign_sequence` | Check a sequence before the campaign is created |
+| `get_campaign_sequence` | The full sequence of a campaign: steps, delays, conditions |
+| `replace_campaign_sequence` | Replace the sequence of a draft campaign |
 | `duplicate_campaign` | Copy a campaign into an editable draft, without launching it |
-| `add_campaign_step_message` | Write the message for an empty campaign step |
+| `add_campaign_step_message` | Write the message, the invitation note or the call script of a campaign step |
 | `edit_campaign_message` | Rewrite a campaign step's message |
 | `rename_campaign` | Rename a campaign (the name must be unique) |
 | `set_campaign_audience` | Assign or change the audience of a campaign that hasn't started yet |
-| `set_campaign_auto_enrich` | Turn auto-enrichment of a campaign's leads on or off |
-| `set_campaign_out_of_office` | Turn out-of-office auto-rescheduling on or off |
+| `set_campaign_language` / `set_campaign_identity` | Set the language or the sending identity of a draft campaign |
+| `set_campaign_setting` | Turn out-of-office rescheduling, "skip already contacted" or "ignore emoji-only replies" on or off (Auto-enrichment is set in the LGM app) |
 | `set_campaign_crm_sync` | Turn HubSpot / Pipedrive sync on or off (campaign must be paused) |
-| `set_campaign_skip_rules` | Turn the "skip already contacted" rule on or off |
 
 **Audiences & leads**
 
@@ -186,7 +200,7 @@ The MCP exposes your La Growth Machine workspace to Claude. The skills above orc
 | `list_audiences` | Every audience with id, name and lead count — how you resolve an audience id by name |
 | `get_audience` | Details and import status of an audience |
 | `get_audience_leads` | Leads in an audience, full record (contact, company, enrichment status, custom attributes) |
-| `create_audience_from_linkedin_url` | Build an audience from a LinkedIn / Sales Navigator search, a post's engagers or an event's attendees |
+| `create_audience_from_url` | Build an audience from a LinkedIn / Sales Navigator search, a post's engagers or an event's attendees |
 | `create_lead` | Create or update a lead and attach it to an audience |
 | `enrich_lead` | Find a lead's pro email and/or refresh their LinkedIn fields — spends credits, confirms the cost first |
 | `get_enrich_result` | Poll the result of an enrichment request |
@@ -213,8 +227,7 @@ The MCP exposes your La Growth Machine workspace to Claude. The skills above orc
 
 | Tool | What it does |
 |---|---|
-| `send_linkedin_message` | Send a LinkedIn message (text or voice note) |
-| `send_email_message` | Send an email, with thread-aware replies |
+| `send_message` | Send a message on LinkedIn (text or voice note) or by email (thread-aware replies): `channel` picks which |
 | `snooze_conversation` / `unsnooze_conversation` | Snooze a conversation until later |
 | `archive_conversation` / `unarchive_conversation` | Archive or restore a conversation |
 
@@ -227,11 +240,11 @@ The MCP exposes your La Growth Machine workspace to Claude. The skills above orc
 | `list_workspaces` | The workspaces you can act in, when your account spans several |
 | `save_identity_preference` | Save tone, language or style preferences for an identity's AI-generated content |
 
-**LinkedIn**
+**Posts**
 
 | Tool | What it does |
 |---|---|
-| `get_linkedin_post` | Read a LinkedIn post's content and engagement from its URL |
+| `enrich_post` | Read a LinkedIn post's content and engagement from its URL |
 
 **Analytics (BigQuery)**
 

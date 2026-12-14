@@ -51,7 +51,7 @@ Check your **own tool list** — do not ask the user what they have installed.
   `get_conversation_messages`, `search_conversations`. (In a terminal you could also confirm with
   `claude mcp list` showing an LGM server, but tool presence is enough — never ask the user.)
 - **CRM / deal MCP present?** Is a HubSpot MCP available (deal/company/contact tools)?
-- The deal/€ layer (`campaign-impact-analyzer`) is **not part of this pack**: treat it as unavailable.
+- The deal/€ layer (Mode B of `campaign-challenger`, ranking by pipeline) is **not part of this weekly run**: treat it as unavailable.
 
 Record these two booleans and move on. Do not announce the detection.
 
@@ -102,7 +102,7 @@ The dashboard ships a **"Deals from campaigns"** box. Without a CRM it shows `�
   - HubSpot but not connected → offer to connect it (then it becomes "present").
   - Salesforce / Sheets / other / complex → **dashboard-first**; add the deal layer later.
 
-The deal/€ join (`campaign-impact-analyzer`) is not in this pack. Ship the LGM-only dashboard: the deals box
+The deal/€ join (Mode B of `campaign-challenger`) is not part of this weekly run. Ship the LGM-only dashboard: the deals box
 shows `—` and its default note. Do not inline a join cascade.
 
 ---
@@ -197,10 +197,10 @@ week", for campaign rates. Only the reply counts of E9 are "this week".
 | Value | Field of `engagementStats` |
 |---|---|
 | `contacted` | `replies.contacted` |
-| `li.csent` (connection requests sent) | `channel.linkedin.contactRequest.sent` |
-| `li.accept` | `channel.linkedin.contactRequest.newRelations / channel.linkedin.contactRequest.sent` |
-| `li.msent` (leads reached by LinkedIn message) | `replies.linkedinContacted` |
-| `li.reply` | `replies.linkedinReplied / replies.linkedinContacted` |
+| `li.csent` (connection requests sent) | `channel.professional_social_network.contactRequest.sent` |
+| `li.accept` | `channel.professional_social_network.contactRequest.newRelations / channel.professional_social_network.contactRequest.sent` |
+| `li.msent` (leads reached by LinkedIn message) | `replies.professionalSocialNetworkContacted` |
+| `li.reply` | `replies.professionalSocialNetworkReplied / replies.professionalSocialNetworkContacted` |
 | `em.sent` | `channel.email.sent` |
 | `em.contacted` (leads reached by email) | `replies.emailContacted` |
 | `em.open` | `channel.email.opened / channel.email.sent` |
@@ -211,7 +211,7 @@ week", for campaign rates. Only the reply counts of E9 are "this week".
 
 - Compute the rates from the counts, not from the `*Percent` fields (they use other denominators). Keep the raw value
   (two decimals) for scoring, round only for display.
-- `li` is `null` when `channel.linkedin.activated` is false; `em` is `null` when `channel.email.activated` is false.
+- `li` is `null` when `channel.professional_social_network.activated` is false; `em` is `null` when `channel.email.activated` is false.
 - `em.atag` = an email step's `newHtml` holds an `<a href` without `track="false"` (only then is click a real KPI).
 - `em.tracked_open` = `channel.email.opened > 0` (opens are tracked).
 - A campaign with `contacted < 20` is **low-sample**: list it, do **not** score or rank it.

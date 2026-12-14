@@ -62,7 +62,7 @@ Present all drafts together (see Output below), each with its context, conversat
 
 ### Step 5 — Send the approved replies (native, after approval)
 
-On approval, send each reply natively through the LGM MCP — `send_linkedin_message` or `send_email_message` depending on the channel. Confirm before sending to real prospects; the confirmation scales with volume (see the handoff below). If the MCP or its send tools aren't available, fall back to the inbox-link handoff.
+On approval, send each reply natively through the LGM MCP — `send_message` with `channel` `PROFESSIONAL_SOCIAL_NETWORK` or `EMAIL` depending on the channel. Confirm before sending to real prospects; the confirmation scales with volume (see the handoff below). If the MCP or its send tools aren't available, fall back to the inbox-link handoff.
 
 ## Output & LGM handoff
 
@@ -148,8 +148,8 @@ The code block gives the user the "copy reply" action (native copy button); the 
 The user clicking the widget button (or saying "ok send") triggers the send. **Never send before the drafts have been approved.** Match the branch:
 
 - **LGM MCP connected, send tools available (default)** — send each approved reply natively:
-  - **LinkedIn** → `send_linkedin_message` with `identityId` (from the conversation), `memberId` (from `list_members` — auto if a single member; in campaign mode use the campaign's `launchedByMemberId`; otherwise ask which member), `leadId`, and `message` (the approved draft). The conversation already exists, so the send threads correctly.
-  - **Email** → `send_email_message` with `identityId`, `leadId`, `replyInLastThread: true` (reply inside the existing thread), `text` (the approved draft) and `html` (the same draft wrapped in simple `<p>` paragraphs).
+  - **LinkedIn** → `send_message` with `channel: "PROFESSIONAL_SOCIAL_NETWORK"`, `identityId` (from the conversation), `memberId` (from `list_members` — auto if a single member; in campaign mode use the campaign's `launchedByMemberId`; otherwise ask which member), `leadId`, and `message` (the approved draft). The conversation already exists, so the send threads correctly.
+  - **Email** → `send_message` with `channel: "EMAIL"`, `identityId`, `leadId`, `replyInLastThread: true` (reply inside the existing thread), `message` (the approved draft) and `html` (the same draft wrapped in simple `<p>` paragraphs).
   - **Confirmation scales with volume:** ≤ 3 replies → confirm and send one by one (a short per-lead "send this one?" is fine). More than that → one grouped confirmation ("send all 7, or tell me which to skip?"), then send the batch. After sending, report a one-line recap (sent / skipped / any error) per lead; if one send fails, continue the others and flag the failure.
 
 - **LGM MCP connected, no send tools (older setup)** — fall back to the inbox link: deliver the drafts and point the user to the [La Growth Machine inbox](https://app.lagrowthmachine.com/inbox?utm_source=claude_skill&utm_medium=mcp&utm_campaign=reply-draft-assistant) to paste and send.

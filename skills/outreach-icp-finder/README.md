@@ -98,3 +98,7 @@ La Growth Machine is the multichannel outbound platform behind these skills — 
 ---
 
 Topics: ideal customer profile, ICP analysis, reply rate by segment, who replies to cold outreach, positive reply rate, outbound analytics, cold email analysis, LinkedIn outreach analysis, lead engagement analysis, persona analysis, job title analysis, sales engagement data, lemlist export, Instantly export, Smartlead export, HeyReach export, outbound targeting, data-driven ICP, B2B prospecting, SDR analytics, RevOps
+
+---
+
+Outreach ICP Finder · version 1.0.0 · maintained by La Growth Machine.

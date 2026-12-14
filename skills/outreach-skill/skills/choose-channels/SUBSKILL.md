@@ -22,7 +22,7 @@ From the list of `get-leads`:
 
 Read the campaigns of the sender identity chosen at Scope (`list_campaigns`, keep `identity.id` = the sender, then
 `get_campaign_stats` on those with at least 30 leads contacted, 10 at most, the most recent first). For each, the LinkedIn reply rate
-(`replies.linkedinReplied / replies.linkedinContacted`) and the email reply rate
+(`replies.professionalSocialNetworkReplied / replies.professionalSocialNetworkContacted`) and the email reply rate
 (`replies.emailReplied / replies.emailContacted`).
 
 - **At least 3 campaigns on each channel, and one channel replies 1.5 times more** (pooled: total replies over

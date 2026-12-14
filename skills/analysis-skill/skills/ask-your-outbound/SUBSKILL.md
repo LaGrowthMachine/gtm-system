@@ -37,7 +37,7 @@ The rules a query must follow (the server enforces some of them, the others keep
 | Sent means sent | `status = 'SUCCESS'` on outbound actions |
 | Contacted | an invitation counts only with a note (`templateId IS NOT NULL`) |
 | Opens | `GOOGLE_OPENED` or `GOOGLE_HAS_CLICKED`; never the `_ON_` types; opens are noisy (Apple Mail): say it |
-| Acceptance | `LINKEDIN_NEW_RELATION_ADDED`, after the invitation date |
+| Acceptance | `PROFESSIONAL_SOCIAL_NETWORK_NEW_RELATION_ADDED`, after the invitation date |
 | The `message` column | never select it: it can hold the sender's email address |
 
 ## Step 3. Run it

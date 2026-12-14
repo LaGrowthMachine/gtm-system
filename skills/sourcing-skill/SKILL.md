@@ -37,8 +37,8 @@ no question.
 
 ## Rules
 
-1. **Contact nobody.** Never call `launch_campaign`, `resume_campaign`, `send_linkedin_message` or
-   `send_email_message`. Never add leads to the audience of a running campaign without a clear yes: they would be
+1. **Contact nobody.** Never call `launch_campaign`, `resume_campaign` or
+   `send_message`. Never add leads to the audience of a running campaign without a clear yes: they would be
    contacted right away.
 2. **Confirm before the first write** in the user's workspace (the first import, the first lead added to an
    audience). Then go on without asking at every call.

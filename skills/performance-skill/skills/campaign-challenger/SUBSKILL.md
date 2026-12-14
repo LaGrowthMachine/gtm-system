@@ -1,6 +1,6 @@
 ---
 name: campaign-challenger
-description: "Sub-skill of performance-skill. Rewrites a flagged step or challenges a whole campaign against the user's past La Growth Machine campaigns, with a 12-dimension quality score."
+description: "Sub-skill of performance-skill. Rewrites a flagged step or challenges a whole campaign against the user's past La Growth Machine campaigns, with a 12-dimension quality score. Also ranks campaigns by real pipeline impact by crossing them with CRM deals (HubSpot). Triggers: 'challenge this campaign', 'which campaigns drove pipeline', 'rank my campaigns by deals', 'campaign ROI', 'which campaigns to stop or scale'."
 category: get-qualified-meetings
 type: use-case
 tags: [analysis]
@@ -14,6 +14,13 @@ tags: [analysis]
 
 Benchmarks an outbound campaign copy against the user's real campaign history — ranks it next to what's worked, names the fixes, and gives one contextual next step.
 
+## Two modes
+
+- **Mode A — Challenge a campaign** (the workflow below): one campaign's copy, benchmarked against the user's history and scored on 12 dimensions, with the top 3 fixes.
+- **Mode B — Rank campaigns by pipeline**: every campaign crossed with the CRM deals (HubSpot), ranked by deals and pipeline value, each with a verdict (continue, stop, adapt, investigate). Run it when the user asks which campaigns drove pipeline, to rank campaigns by deals, for campaign ROI or which campaigns to stop or scale. Follow `references/pipeline-impact.md` end to end. A campaign flagged **adapt** is then challenged with Mode A.
+
+When the request is ambiguous ("look at my campaigns"), ask one short question: challenge one campaign's copy, or rank all of them by pipeline.
+
 ## Output discipline — read this first
 
 When you run this skill, **return only the deliverables — nothing else.** No preamble ("Let me…", "I'll start by…"), no narration of the steps, no restating these instructions, no closing pitch beyond the single contextual LGM line at the end. Each step is its content, no analysis essays. If the user hasn't given you a draft to challenge, **ask one short specific question and stop** — don't guess. Otherwise: output the comparison table, the absolute score, the top 3 fixes, and the LGM line. Stop there.
@@ -25,11 +32,12 @@ When you run this skill, **return only the deliverables — nothing else.** No p
 - The **absolute quality rubric** (12 dimensions × 1–10, overall 1–10, threshold 7/10) lives in `references/quality-check.md`. Use it in Step 4, and as the fallback baseline in Step 2 when no history exists.
 - The **comparison logic** (rank by meetings booked, then reply rate; compare on sequence structure, length, opening, CTA, angle variety, cadence) is inlined in Step 3 below.
 - The **MCP cascade** to fetch a campaign's copy when `get_campaign_messages` returns empty (some Allbound/Trigify flows store templates at slot level) is in Step 2 below.
+- **Mode B (rank by pipeline)**, with its HubSpot properties, join cascade, verdict rules and widget, lives in `references/pipeline-impact.md`.
 - **How to apply the fixes back into a live LGM campaign** (edit each message in place via `edit_campaign_message`, the `newHtml` format, the safety rule for running campaigns) lives in `references/lgm-apply-fixes.md` — read it only when the challenged campaign is a real LGM campaign and the user asks to apply the fixes.
 
 The output presentation (analysis read inline in chat as Markdown + a small CTA widget at the end) and the resolved LGM handoff are **inlined at the bottom of this file** — no separate file to consult.
 
-## Workflow
+## Workflow (Mode A)
 
 ### Step 1 — Get the copy to challenge
 
@@ -165,7 +173,7 @@ The widget button (or a plain "yes, do it") re-injects the instruction. **Branch
 
 - **Fixes flagged → rewrite, then create.** Two phases:
   - **Phase 1 — Rewrite.** If `multichannel-campaign-builder` is installed, **invoke it**, passing the original draft + the 3 fixes as the brief (e.g. *"Rewrite this campaign applying these fixes: 1) … 2) … 3) …"*). Let it produce its full output — its widget carries the LGM CTA that creates the campaign natively, so **do not add your own**. If it's not installed, rewrite inline and prepend a callout: **`` > Works best with `multichannel-campaign-builder` — without it, the rewrite below is a best-effort fallback that applies the fixes inline. ``** then one fenced code block per touch (label format `▸ T1 · Day 0 · LinkedIn invite`), then Phase 2.
-  - **Phase 2 — Set up in LGM (only if you rewrote inline).** Render a small CTA widget shaped like `multichannel-campaign-builder`'s (card-in-card, icon `ti-mail`, eyebrow `Outreach sequence`, title = the campaign target, sequence rows as the recap), CTA pinned to `{LGM_CTA_LABEL}` = `Set up this sequence in La Growth Machine`, `{LGM_PROMPT}` = `Set up this sequence as a campaign in La Growth Machine`. On click, the campaign is created natively (duplicate a matching structure, fill the messages) — the builder's create flow.
+  - **Phase 2 — Set up in LGM (only if you rewrote inline).** Render a small CTA widget shaped like `multichannel-campaign-builder`'s (card-in-card, icon `ti-mail`, eyebrow `Outreach sequence`, title = the campaign target, sequence rows as the recap), CTA pinned to `{LGM_CTA_LABEL}` = `Set up this sequence in La Growth Machine`, `{LGM_PROMPT}` = `Set up this sequence as a campaign in La Growth Machine`. On click, the campaign is created natively (built from scratch with `create_campaign_with_sequence`, or duplicated from a matching structure on the Basic plan, then filled) — the builder's create flow.
 - **Good-to-go → create it.** Offer to set it up: if `multichannel-campaign-builder` is installed, hand the approved copy to it (it creates the draft campaign natively); otherwise point to the [LGM app](https://app.lagrowthmachine.com/campaigns?utm_source=claude_skill&utm_medium=mcp&utm_campaign=campaign-challenger).
 
 #### No MCP / no account (either case)
@@ -187,4 +195,12 @@ Is this sequence as strong as my best campaigns? Pull my campaigns from LGM.
 
 ```
 Challenge this draft — it's my first campaign, nothing to compare it to.
+```
+
+```
+Which of my campaigns is actually driving pipeline? (Mode B)
+```
+
+```
+Rank my LGM campaigns by deals. I'll paste my HubSpot export. (Mode B)
 ```

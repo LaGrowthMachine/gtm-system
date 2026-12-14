@@ -598,7 +598,7 @@ def analyze(run, maturity_days=MATURITY_DAYS_DEFAULT, min_n=MIN_N_DEFAULT, as_of
         "instances": sorted(instances, key=lambda i: i["instance_id"]),
         "warnings": warnings,
         "not_computed": [
-            "Revenue or meetings lost to an objection — no deal field exists in a conversation payload. Use campaign-impact-analyzer.",
+            "Revenue or meetings lost to an objection — no deal field exists in a conversation payload. Use the pipeline mode of campaign-challenger.",
             "Which sequence step caused an objection — conversations carry no step index. First-received-message is the only reliable proxy.",
             "Whether the lead read our handling reply — no per-message read signal.",
             "Numeric sentiment — a label, never a percentage.",

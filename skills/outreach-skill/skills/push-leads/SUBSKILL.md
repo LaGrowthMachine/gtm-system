@@ -42,7 +42,7 @@ and, when the campaign needs it, written for.
 7. **Push** with `create_lead`, one lead per call: the `leadId` or the identifier, the name, the job title, the
    company, every custom attribute, `audience` with the name read at step 1 and `excludeContactedLeads: true`. On an error: one retry, then
    note it and go to the next lead. Three failures in a row: stop.
-8. **Read the audience back** with `get_audience_leads` (`include`: `linkedinUrl`, `proEmail`, `customAttributes`). Every
+8. **Read the audience back** with `get_audience_leads` (`include`: `professionalSocialNetworkUrl`, `proEmail`, `customAttributes`). Every
    lead pushed must be there with its values and its email when it has one. A lead that is missing was either already contacted or failed: say which.
 9. **Recap**: leads received, pushed, skipped with the reason, failed. End with: nothing was launched.
 

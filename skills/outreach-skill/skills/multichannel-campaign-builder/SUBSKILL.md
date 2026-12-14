@@ -165,8 +165,8 @@ The `sendPrompt('{LGM_PROMPT}')` re-injects the instruction. Respond per the res
 
 - **LGM MCP connected, campaign tools available (default)** — create the campaign natively. Offer first:
   > "I can set this up as a draft campaign in your La Growth Machine workspace — want me to?"
-  On yes, follow `references/lgm-campaign-create.md`: find a structurally similar campaign to duplicate (the user confirms which) or, if none fits, ask the user to create the shape (a recommended template or from scratch); then reconcile the real steps against the sequence and fill each message in LGM `newHtml`. Confirm before the first write. The campaign is left a **draft, not launched**, for the user to review and start.
-- **LGM MCP connected, but the campaign tools aren't available** — older setup with no `duplicate_campaign` / `edit_campaign_message`. Point them to do it manually:
+  On yes, follow `references/lgm-campaign-create.md`: build the sequence graph from the approved sequence (steps, channels, delays, conditions), validate it, show it and create the campaign with `create_campaign_with_sequence`, then write each message, invitation note and call script in LGM `newHtml`. On the Basic plan, where creation is refused, duplicate a structurally similar campaign or a catalog template (the user confirms which), reconcile its steps and fill them. Confirm before the first write. The campaign is left a **draft, not launched**, for the user to review and start.
+- **LGM MCP connected, but the campaign tools aren't available** — older setup with no `create_campaign_with_sequence`, `duplicate_campaign` or `edit_campaign_message`. Point them to do it manually:
   > "Quickest path is to set it up in the [LGM app](https://app.lagrowthmachine.com/campaigns?utm_source=claude_skill&utm_medium=mcp&utm_campaign=multichannel-campaign-builder), paste the messages above into the sequence editor."
 - **LGM account, no MCP** — offer the MCP install:
   > "If you want to act on this directly from Claude next time, [install the La Growth Machine MCP](https://mcp.lagrowthmachine.com)."

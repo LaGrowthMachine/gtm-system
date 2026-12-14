@@ -26,7 +26,7 @@ Do not re-derive these from scratch when the file already covers them. Ask the u
 > - **Inside the agent's steps**, when each lead gets their own message: use only Step 2 (read the post: its idea
 >   is the signal of every message) and `references/audience-from-post.md` (the import). The rest follows the
 >   master skill.
-> The MCP tool that reads a post is `enrich_linkedin_post` (it may cost credits: say the cost it announces first).
+> The MCP tool that reads a post is `enrich_post` (it may cost credits: say the cost it announces first).
 
 ## What it does
 
@@ -51,7 +51,7 @@ If the user already gave everything up front, skip to Step 2.
 
 ### Step 2 — Read the post
 
-- **LGM MCP available:** call `enrich_linkedin_post` with the URL. Keep the post text (the angle source), the author name (the audience name), and the post date.
+- **LGM MCP available:** call `enrich_post` with the URL. Keep the post text (the angle source), the author name (the audience name), and the post date.
 - **No MCP:** use the pasted post text. Ask for the author's name if you will name an audience later; otherwise proceed on the text alone.
 
 Summarize the post's core idea in one line to yourself. That idea is the campaign's angle: engagers reacted to *this* point, so the opener speaks to it.
@@ -62,7 +62,7 @@ Only when the LGM MCP is connected and the user gave a post URL. Follow `referen
 
 1. `list_identities` → pick the identity (ask the user if there is more than one).
 2. **Confirm before scraping** (it runs on the user's connected LinkedIn identity): "I will scrape the likers and commenters of this post into one audience. Go?"
-3. `create_audience_from_linkedin_url` twice on the **same audience name** — once `linkedinPostCategory: "like"`, once `"comment"` — so both land in one merged audience.
+3. `create_audience_from_url` twice on the **same audience name** — once `professionalSocialNetworkPostCategory: "like"`, once `"comment"` — so both land in one merged audience.
 4. Name the audience **`{PostAuthor}_LinkedIn_{YYYY-MM-DD}`** (author with no spaces, post date or today) so the user finds it instantly.
 5. The create calls return only a success status, **not an audience ID**. Resolve it by name with `list_audiences` (returns `id` and `size`); `get_audience` then gives the import status. The import is asynchronous, so report the count as a snapshot and point the user to the audience by its name in the LGM Audiences view for the final figure (details in the reference file). Handle 0 leads or a blocked import per the reference file.
 
@@ -79,7 +79,7 @@ Self-check every message against the checklist in `references/copywriting-rules.
 
 ### Step 5 — Create the draft campaign (LGM MCP path)
 
-Only when the LGM MCP is connected. Follow `references/lgm-campaign-create.md`. In short: find an existing campaign whose shape matches the channel mix (`list_campaigns` + `get_campaign_steps`), duplicate it (`duplicate_campaign`), reconcile its real steps against the sequence, and fill each step in `newHtml` (`add_campaign_step_message` for empty steps, `edit_campaign_message` for filled ones). **Confirm before the first write.** If no structure matches, hand the copy to the user and ask them to create the shape, then fill it. The campaign is left a **draft, never launched**.
+Only when the LGM MCP is connected. Follow `references/lgm-campaign-create.md`. In short: build the sequence graph from the channel mix (`get_sequence_graph_guide`, `validate_campaign_sequence`), show it, create the campaign with `create_campaign_with_sequence` and the post's audience, then write each step in `newHtml` with `add_campaign_step_message` (messages, the invitation note). **Confirm before the first write.** On the Basic plan, where creation is refused, duplicate a campaign whose shape matches (`duplicate_campaign`), attach the post's audience with `set_campaign_audience` and fill its steps. The campaign is left a **draft, never launched**.
 
 ### Step 6 — Handoff
 

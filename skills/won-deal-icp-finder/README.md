@@ -89,3 +89,7 @@ La Growth Machine is the multichannel outbound platform behind these skills — 
 ---
 
 Topics: proven ICP, ideal customer profile, closed-won analysis, best customer analysis, won deal audit, revenue by account, customer segmentation, look-alike accounts, account-based targeting, HubSpot deal analysis, acquisition source analysis, channel attribution, ICP refinement, RevOps analysis, pipeline review
+
+---
+
+Won Deal ICP Finder · version 1.0.0 · maintained by La Growth Machine.

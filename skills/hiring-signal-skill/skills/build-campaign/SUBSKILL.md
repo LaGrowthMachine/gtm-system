@@ -1,6 +1,6 @@
 ---
 name: build-campaign
-description: "Shared sub-skill. Picks the structure of the campaign in La Growth Machine (the user's own campaigns first, the catalog otherwise), duplicates it, fills its steps with the approved outline and writes the campaign file. Never launches."
+description: "Shared sub-skill. Builds the campaign in La Growth Machine from the approved outline (created from scratch, or duplicated from the user's campaigns or the catalog on the Basic plan), fills its steps with the approved outline and writes the campaign file. Never launches."
 ---
 
 # Build the campaign
@@ -8,61 +8,76 @@ description: "Shared sub-skill. Picks the structure of the campaign in La Growth
 The copy comes first. This skill takes the approved outline, finds the structure that fits it best, adapts where
 needed with the human, then fills it. The campaign always stays a draft.
 
-## Three ways to get the structure, in this order
+## Two ways to get the structure, in this order
 
-1. **Create it.** If the MCP offers a tool that creates a campaign or adds steps (look in your tool list for a name
-   like `create_campaign` or `add_campaign_step`), build the structure from the outline with it.
-2. **Duplicate it.** Otherwise (the case today): the MCP can duplicate a campaign and rewrite every message, but it
-   cannot add or remove a step, change a delay or a condition. The shape comes from a campaign that exists: one of
-   the user's own campaigns or a catalog template (Part 1).
-3. **Give the exact structure.** When nothing fits and no tool creates one: write the structure for the user to set
-   up in the app (each step with its channel, its delay in days, its condition such as "if not connected" or "if
-   no reply", and the message it holds), then fill it once they give its name.
+1. **Create it.** `create_campaign_with_sequence` builds the campaign from the outline in one call: its steps,
+   channels, delays and conditions. Available on the Pro and Ultimate plans and during the trial.
+2. **Duplicate it.** On the Basic plan the creation is refused with a sentence saying custom campaigns are not in the
+   plan: relay it as is, then duplicate one of the user's campaigns or a catalog template and fill it.
 
-## Part 1. Choose the structure
+When neither works (no campaign tools): write the structure for the user to set up in the app (each step with its
+channel, its delay in days, its condition such as "if not connected" or "if no reply", and the message it holds),
+then fill it once they give its name.
 
-Input: the approved outline (its channels, its number of touches, their order).
+The mechanics (graph format, bricks, `newHtml`) are in `references/lgm-campaign-create.md`.
 
-1. **Look at the user's own campaigns first.** Call `list_campaigns`. For the plausible candidates, call
-   `get_campaign_steps` and compare: same channels, a step count and an order close to the outline. Prefer a campaign
-   whose messages already use custom attributes: it was built for per-lead copy.
-2. **Propose the 1 to 3 closest**, each with its shape in one line and what differs from the outline. Let the user
-   confirm. Never pick alone.
-3. **If the user has no campaign that fits**, fall back on the catalog (`list_public_campaigns`):
+## Part 1. Build the structure
 
-   | Channel mix | Catalog template |
+Input: the approved outline (its channels, its number of touches, their order, the waits between them).
+
+1. **Start from what the user already runs.** Call `list_campaigns`. For the plausible candidates, read the workflow
+   with `get_campaign_sequence` and compare: same channels, a step count and an order close to the outline. Prefer a
+   campaign whose messages already use custom attributes: it was built for per-lead copy. A new user starts from a
+   catalog model (`list_public_campaigns`, then `get_public_campaign_sequence`):
+
+   | Channel mix | Catalog model |
    |---|---|
    | LinkedIn + email | "Linkedin > Email \| 3 follow-ups" |
    | Email only | "Email Only - 4 Follow-ups" |
    | LinkedIn only | "LinkedIn Only - 3 Follow-ups" |
 
-4. **If nothing fits and the user wants their own shape**, ask them to create it in the app (channels and touches),
-   then give its name.
-5. **Duplicate** the chosen campaign with `duplicate_campaign` and work on the copy. A catalog template can only be
-   read after it is duplicated.
-6. **Read the shape** of the copy with `get_campaign_steps`: each step with its channel and its position.
-7. **Check what came with the copy** with `get_campaign`: identity, language, CRM sync, audience.
-   - A copy of one of the user's campaigns keeps the audience, identity, language and CRM sync of its source.
-   - A copy of a **catalog template** has **no audience** (`get_campaign` then shows no audience field at all), may
-     come with a disconnected identity, the language French and the CRM sync on. The template itself cannot be read
-     (`get_campaign` returns 404 on its id).
-   Set the identity now (`set_campaign_identity`, with the human's agreement). The audience is attached at the push.
-   The language and the CRM sync cannot be set by the MCP: list them for the human to check in the app.
-8. **The connection request.** `get_campaign_steps` lists the message steps only. The LinkedIn invitation step is
-   not visible and no tool writes its note: say whether the structure sends one, and that a note is set in the app.
+2. **Write the graph from the outline**, using that shape as a base: one node per touch, the waits as delays, the
+   conditions as arrows ("if not connected after 7 days", "if no reply after 3 days"). Read `get_sequence_graph_guide`
+   once for the bricks and their exits. A/B steps, voice messages, X steps and webhooks cannot be created: say so and
+   offer the closest shape.
+3. **Validate** with `validate_campaign_sequence` (with the `identityId`: an invitation with a note needs LinkedIn
+   Premium or Sales Navigator). Fix what it lists.
+4. **Show the whole sequence** to the human, each step with its channel, its delay, its condition and its message, with
+   the campaign name, the identity (`list_identities`) and the language (the leads' language for the gender
+   variables). Never create without their yes.
+5. **Create** with `create_campaign_with_sequence`. The campaign is a draft (READY). The audience is attached at the
+   push (`set_campaign_audience`).
+6. **The CRM sync**, if the human wants it: `set_campaign_crm_sync`.
 
-A new user starts from a catalog template. A user with their own campaigns starts from the closest one.
+**If the creation is refused by the plan**, duplicate instead:
+
+1. Propose the 1 to 3 closest campaigns (or the catalog model), each with its shape in one line and what differs from
+   the outline. Let the user confirm. Never pick alone.
+2. **Duplicate** it with `duplicate_campaign` and work on the copy. A catalog template can only be read after it is
+   duplicated.
+3. **Check what came with the copy** with `get_campaign`: identity, language, CRM sync, audience.
+   - A copy of one of the user's campaigns keeps the audience, identity, language and CRM sync of its source.
+   - A copy of a **catalog template** has **no audience**, may come with a disconnected identity, the language French
+     and the CRM sync on.
+   Set them with the human's agreement: `set_campaign_identity`, `set_campaign_language`, `set_campaign_crm_sync`.
+4. **Reconcile** the shape with the outline. If it differs and the plan allows it, change it with
+   `replace_campaign_sequence` (draft only; read `get_campaign_sequence` first and pass its `modifiedAt`).
 
 ## Part 2. Adapt and fill
 
-1. **Reconcile.** Compare the steps of the copy with the outline. If they match one to one, go on. If they do not,
-   say what differs and offer the options: fit the strongest touches into the steps that exist, ask
-   the agent's writing step for the missing messages (`write-sequence`, or the outline for a hiring campaign) or let the user change the structure in the app. Never cram messages
-   into the wrong steps. Never drop a touch without saying it.
-2. **Confirm before the first write**: it changes the user's workspace.
+1. **Reconcile.** Compare the steps of the campaign (`get_campaign_steps`) with the outline. If they match one to one,
+   go on. If they do not (a duplicate that could not be reshaped), say what differs and offer the options: fit the
+   strongest touches into the steps that exist, ask the agent's writing step for the missing messages
+   (`write-sequence`, or the outline for a hiring campaign) or let the user change the structure in the app. Never
+   cram messages into the wrong steps. Never drop a touch without saying it.
+2. **Confirm before the first write** if the sequence was not already shown with its messages: it changes the user's
+   workspace.
 3. **Fill each step**, in the `newHtml` format described in `references/lgm-campaign-create.md`:
    - an empty step: `add_campaign_step_message`;
-   - a step that has a message: `edit_campaign_message`.
+   - the **note of an invitation**: `add_campaign_step_message` too (its `stepId` is the node id of the graph when
+     `get_campaign_steps` does not list it);
+   - a **call step**: `add_campaign_step_message` with `script` (plain text, 1500 characters at most);
+   - a step that has a message (a duplicate): `edit_campaign_message`.
 4. **Fill each step according to the mode** of the outline:
    - **Personalised**: the step holds only its attribute, `<p><var name="customAttribute2"/></p>`. Give it the
      fallback version as default: `<var name="customAttribute2" default="the fallback message"/>` (accepted by the
@@ -71,7 +86,7 @@ A new user starts from a catalog template. A user with their own campaigns start
    - **Template**: the final text of the outline, with `<var name="firstname"/>` as the only variable.
    When the copy already has messages, mirror the variable names it uses (`get_campaign_messages`). A catalog copy
    has none: use the names above.
-5. **Rename** the copy with the campaign name (`rename_campaign`).
+5. **Rename** a duplicated copy with the campaign name (`rename_campaign`).
 6. **Write the campaign file** from `references/campaign-file-template.md`: objective, target, signal, structure
    used, campaign id, audience name, the mode, the outline and the attribute table. When the client can write files, save it as
    `campaigns/<campaign-slug>.md` in the user's project folder; otherwise give it as one block for the user to keep.
@@ -81,10 +96,11 @@ A new user starts from a catalog template. A user with their own campaigns start
 ## Rules
 
 - Never launch or resume a campaign.
-- Voice steps and call steps are left as they are: their content is recorded in the app.
+- Voice steps are left as they are: the recording is added in the app.
 - If a write is rejected, fix the format and retry. Do not force it.
 
 ## To verify on a real account
 
 - The real steps of the three catalog templates.
+- A first campaign created end to end with `create_campaign_with_sequence` (graph, note, call script).
 - How a message written with a custom attribute variable renders for a lead (the variable itself is accepted).

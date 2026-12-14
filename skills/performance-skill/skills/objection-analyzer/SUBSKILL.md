@@ -255,7 +255,7 @@ finding in a first run.
 
 **What not to report** is listed in the report's own `not_computed[]` — respect it rather
 than reasoning around it. Chief among them: revenue lost to an objection (point at
-`campaign-impact-analyzer`) and which sequence step caused one. And say once, plainly: **this
+the pipeline mode of `campaign-challenger`) and which sequence step caused one. And say once, plainly: **this
 reads replies, so it cannot tell you what the people who never replied objected to.**
 
 ### Mode 2 — Coach

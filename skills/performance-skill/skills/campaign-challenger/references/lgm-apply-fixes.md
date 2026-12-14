@@ -18,7 +18,8 @@ How to write the prioritized fixes **straight into the campaign** using the MCP,
 1. **Re-fetch the messages** so your template IDs are current: `get_campaign_messages(campaignId)`. Each message exposes `id` (= `templateId`), `channel`, and the current `newHtml`/`subjectNewHtml`.
 2. **Map each fix to the message(s) it changes.** A fix like "opener is too long, cut to one line" targets a specific step; a fix like "same CTA three times in a row" spans several. Only rewrite the messages a fix actually touches — leave the rest untouched.
 3. **Rewrite the affected message in `newHtml`** (format below), keeping every personalization variable that was in the original (do not drop a `<var .../>`).
-4. `edit_campaign_message(campaignId, templateId, newHtml, subjectNewHtml?)` per affected message. Email steps also take `subjectNewHtml`.
+4. `edit_campaign_message(campaignId, templateId, newHtml, subjectNewHtml?)` per affected message. Email steps also take `subjectNewHtml`. A fix on the invitation note or a call script goes through `add_campaign_step_message` with `overwrite: true` (`newHtml` for the note, `script` for the call).
+   A fix on the **structure** (a missing follow-up, a wrong delay, a condition) can be applied only to a **draft** (never launched): read `get_campaign_sequence`, edit the graph, check it with `validate_campaign_sequence` (with the `campaignId`) and write it with `replace_campaign_sequence`. A launched campaign is changed in the LGM app, or duplicated first.
 5. **Report** one line per message (fixed / unchanged / error) and end: the fixes are applied; the campaign is a **draft the user reviews and starts** (or, if it was running, the changes are now live — remind them).
 
 ## The `newHtml` format (what the tool accepts)
