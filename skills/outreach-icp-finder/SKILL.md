@@ -59,16 +59,16 @@ Bounded work: a handful of calls per campaign, not an investigation. **Hard budg
 2. **Outcomes per lead** — one `ask_your_outbound` query **per campaign** (a whole-workspace query over a long window exceeds the scan limit). Template — substitute the campaign id:
    ```sql
    SELECT leadId, campaignId,
-     MIN(IF(status='SUCCESS' AND ((type='LINKEDIN_ADD_CONTACT' AND templateId IS NOT NULL)
-         OR type IN ('LINKEDIN_DIRECT_MESSAGE','LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL')), date, NULL)) AS contacted_at,
-     MAX(IF(type='LINKEDIN_ACCEPT_REQUEST',1,0)) AS accepted,
-     MAX(IF(type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY'),1,0)) AS replied
+     MIN(IF(status='SUCCESS' AND ((type='PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT' AND templateId IS NOT NULL)
+         OR type IN ('PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL')), date, NULL)) AS contacted_at,
+     MAX(IF(type='PROFESSIONAL_SOCIAL_NETWORK_ACCEPT_REQUEST',1,0)) AS accepted,
+     MAX(IF(type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY'),1,0)) AS replied
    FROM logs
    WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY)
      AND campaignId = '<CAMPAIGN_ID>' AND leadId IS NOT NULL
-     AND ((status='SUCCESS' AND ((type='LINKEDIN_ADD_CONTACT' AND templateId IS NOT NULL)
-           OR type IN ('LINKEDIN_DIRECT_MESSAGE','LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL')))
-          OR type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY','LINKEDIN_ACCEPT_REQUEST'))
+     AND ((status='SUCCESS' AND ((type='PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT' AND templateId IS NOT NULL)
+           OR type IN ('PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL')))
+          OR type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY','PROFESSIONAL_SOCIAL_NETWORK_ACCEPT_REQUEST'))
    GROUP BY leadId, campaignId
    ```
    Two things the logs **cannot** give you: the reply text (the `message` column is empty on reply events) and interest (don't treat `LGM_CONVERTED` as "interested" — in most workspaces it fires on any reply). Both come from step 4.
@@ -78,7 +78,7 @@ Bounded work: a handful of calls per campaign, not an investigation. **Hard budg
 4. **Label a sample of replies** — `search_conversations` with `leadReplied=true` and `campaignIds=[…]` (one call per campaign, `limit` high enough to get them all) returns conversation ids + `leadId` — **no message text**: reading a reply is always one `get_conversation_messages` call per conversation, there is no bulk read. So sample: take **up to 60 conversations spread evenly across the campaigns** (all of them if there are fewer than 40 replies in total), call `get_conversation_messages` on each, and label the lead's reply per *Labeling replies*. If that covers under half the replies, the engine falls back to plain `reply` as the outcome and says so — that is fine; don't spend more calls to force `positive_reply`. Write the label into the row's `Reply label`. Unlabeled repliers stay `Replied = yes` with an empty label — the engine handles partial labeling and says what it did.
 5. Write the rows to `/tmp/outreach.csv`, run the engine.
 
-**5b. If the engine refuses for coverage** (or every audience failed the probe): one line stating the coverage figure and which audiences are un-enriched, then **one** question — offer to turn on auto-enrichment on those campaigns with `set_campaign_auto_enrich` so job title and industry populate, and to re-run once it has processed (hours, not minutes). **Confirm before calling it**: enrichment spends the user's credits (`get_credits` shows the balance). Don't hand-fill, don't lower the thresholds, don't paginate further. If the user prefers, the engine can run on the enriched audiences alone when they reach 100 contacted leads and 20 replies on their own.
+**5b. If the engine refuses for coverage** (or every audience failed the probe): one line stating the coverage figure and which audiences are un-enriched, then **one** suggestion — turn on Auto-enrichment on those campaigns so job title and industry populate, and re-run once it has processed (hours, not minutes). The MCP cannot switch it on: the user does it in the La Growth Machine app, in the campaign's settings. `get_campaign` shows whether it is already on (`preEnrichActivated`). Say that enrichment spends the user's credits (`get_credits` shows the balance). Don't hand-fill, don't lower the thresholds, don't paginate further. If the user prefers, the engine can run on the enriched audiences alone when they reach 100 contacted leads and 20 replies on their own.
 
 ### Lane B — CSV export from any outreach tool
 
@@ -145,7 +145,7 @@ Cluster the **significant `above` segments** (`winning`) into **2–3 archetypes
 | Reading an ICP from `reply` when labels were possible | A "no thanks" counted as success | Label the replies; the engine flips to `positive_reply` on its own |
 | Presenting the profile as *the* ICP | You only learned about who you contacted | Keep the scope note; frame as "within what you targeted" |
 | Inventing attributes not in the data | Absent ≠ free to guess | Use only dimensions with coverage; name the gaps |
-| Enriching or hand-checking leads mid-analysis (any tool) | Burns the call budget, biases the sample to the leads you looked at | Report the gap; offer `set_campaign_auto_enrich`, re-run later |
+| Enriching or hand-checking leads mid-analysis (any tool) | Burns the call budget, biases the sample to the leads you looked at | Report the gap; suggest turning on Auto-enrichment in the LGM app, re-run later |
 | Paginating an un-enriched audience | 800 leads with empty fields is still 0 % coverage | Probe one page first; skip audiences under 20 % |
 | Mixing re-engagement campaigns with cold outreach | Existing users reply to anyone; the baseline is meaningless | Prospecting campaigns only |
 

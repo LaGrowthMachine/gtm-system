@@ -17,8 +17,8 @@ For questions that need "the main campaigns" (step loss, a test on the biggest c
 
 ```sql
 SELECT campaignId,
-  COUNT(DISTINCT IF(status = 'SUCCESS' AND type IN ('LINKEDIN_ADD_CONTACT','LINKEDIN_DIRECT_MESSAGE',
-    'LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL'), leadId, NULL)) AS leads_reached,
+  COUNT(DISTINCT IF(status = 'SUCCESS' AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE',
+    'PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL'), leadId, NULL)) AS leads_reached,
   MIN(date) AS first_activity
 FROM logs
 WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND campaignId IS NOT NULL
@@ -37,11 +37,11 @@ WITH sends AS (
   SELECT campaignId, leadId, templateId, type, createdAt FROM logs
   WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND status = 'SUCCESS' AND templateId IS NOT NULL
     AND campaignId IS NOT NULL
-    AND type IN ('LINKEDIN_ADD_CONTACT','LINKEDIN_DIRECT_MESSAGE','LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL')
+    AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL')
 ),
 replies AS (
   SELECT campaignId, leadId, MIN(createdAt) AS replied_at FROM logs
-  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY')
+  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY')
     AND campaignId IS NOT NULL
   GROUP BY campaignId, leadId
 ),
@@ -77,14 +77,14 @@ Run it on the campaigns of query 0, one by one.
 
 ```sql
 SELECT
-  IF(type = 'LINKEDIN_ADD_CONTACT', 'invitation', COALESCE(templateId, 'unknown')) AS step,
+  IF(type = 'PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT', 'invitation', COALESCE(templateId, 'unknown')) AS step,
   ANY_VALUE(type) AS step_type,
-  MAX(IF(type = 'LINKEDIN_ADD_CONTACT' AND templateId IS NOT NULL, 1, 0)) AS invitation_with_note,
+  MAX(IF(type = 'PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT' AND templateId IS NOT NULL, 1, 0)) AS invitation_with_note,
   MIN(createdAt) AS first_sent,
   COUNT(DISTINCT leadId) AS leads_reached
 FROM logs
 WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND campaignId = '<campaignId>' AND status = 'SUCCESS'
-  AND type IN ('LINKEDIN_ADD_CONTACT','LINKEDIN_DIRECT_MESSAGE','LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL')
+  AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL')
 GROUP BY step
 ORDER BY first_sent
 ```
@@ -93,9 +93,9 @@ And the acceptance of the same campaign:
 
 ```sql
 SELECT
-  COUNT(DISTINCT IF(status = 'SUCCESS' AND type = 'LINKEDIN_ADD_CONTACT', leadId, NULL)) AS invited,
-  COUNT(DISTINCT IF(type = 'LINKEDIN_NEW_RELATION_ADDED', leadId, NULL)) AS new_connections,
-  COUNT(DISTINCT IF(type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY'), leadId, NULL)) AS replied
+  COUNT(DISTINCT IF(status = 'SUCCESS' AND type = 'PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT', leadId, NULL)) AS invited,
+  COUNT(DISTINCT IF(type = 'PROFESSIONAL_SOCIAL_NETWORK_NEW_RELATION_ADDED', leadId, NULL)) AS new_connections,
+  COUNT(DISTINCT IF(type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY'), leadId, NULL)) AS replied
 FROM logs
 WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND campaignId = '<campaignId>'
 ```
@@ -119,18 +119,18 @@ WITH inv AS (
   SELECT campaignId, leadId, MAX(IF(templateId IS NOT NULL, 1, 0)) AS with_note, MIN(createdAt) AS invited_at
   FROM logs
   WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY) AND date < DATE_SUB(CURRENT_DATE(), INTERVAL 14 DAY)
-    AND status = 'SUCCESS' AND type = 'LINKEDIN_ADD_CONTACT' AND campaignId IS NOT NULL
+    AND status = 'SUCCESS' AND type = 'PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT' AND campaignId IS NOT NULL
   GROUP BY campaignId, leadId
 ),
 acc AS (
   SELECT campaignId, leadId, MIN(createdAt) AS accepted_at FROM logs
-  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY) AND type = 'LINKEDIN_NEW_RELATION_ADDED'
+  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY) AND type = 'PROFESSIONAL_SOCIAL_NETWORK_NEW_RELATION_ADDED'
     AND campaignId IS NOT NULL
   GROUP BY campaignId, leadId
 ),
 rep AS (
   SELECT campaignId, leadId, MIN(createdAt) AS replied_at FROM logs
-  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY) AND type = 'LINKEDIN_HAS_REPLY' AND campaignId IS NOT NULL
+  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY) AND type = 'PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY' AND campaignId IS NOT NULL
   GROUP BY campaignId, leadId
 )
 SELECT inv.with_note,
@@ -144,7 +144,7 @@ FROM inv LEFT JOIN acc USING (campaignId, leadId) LEFT JOIN rep USING (campaignI
 GROUP BY inv.with_note
 ```
 
-Use `LINKEDIN_NEW_RELATION_ADDED` for an acceptance: `LINKEDIN_ACCEPT_REQUEST` and `LINKEDIN_NEW_RELATION` also count
+Use `PROFESSIONAL_SOCIAL_NETWORK_NEW_RELATION_ADDED` for an acceptance: `PROFESSIONAL_SOCIAL_NETWORK_ACCEPT_REQUEST` and `PROFESSIONAL_SOCIAL_NETWORK_NEW_RELATION` also count
 leads who were already connected and inflate the rate (83% instead of 44% in the test). When one group comes from a
 few campaigns, group by `campaignId` too and say which campaigns weigh: a note is often used on warmer leads, and the
 two groups rarely target the same people. The fair test is an A/B inside one campaign.
@@ -157,7 +157,7 @@ it fires when the lead starts the campaign, before any reply.
 ```sql
 WITH rep AS (
   SELECT campaignId, leadId, MIN(createdAt) AS replied_at FROM logs
-  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY')
+  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY')
     AND campaignId IS NOT NULL
   GROUP BY campaignId, leadId
 ),
@@ -191,18 +191,18 @@ counts only when it comes from a lead this identity contacted in the same campai
 
 ```sql
 WITH contacted AS (
-  SELECT identityId, campaignId, leadId, IF(STARTS_WITH(type, 'LINKEDIN_'), 'LINKEDIN', 'EMAIL') AS channel
+  SELECT identityId, campaignId, leadId, IF(STARTS_WITH(type, 'PROFESSIONAL_SOCIAL_NETWORK_'), 'LINKEDIN', 'EMAIL') AS channel
   FROM logs
   WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND status = 'SUCCESS' AND identityId IS NOT NULL
     AND campaignId IS NOT NULL
-    AND ((type = 'LINKEDIN_ADD_CONTACT' AND templateId IS NOT NULL)
-      OR type IN ('LINKEDIN_DIRECT_MESSAGE','LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL'))
+    AND ((type = 'PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT' AND templateId IS NOT NULL)
+      OR type IN ('PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL'))
   GROUP BY identityId, campaignId, leadId, channel
 ),
 replied AS (
-  SELECT DISTINCT campaignId, leadId, IF(type = 'LINKEDIN_HAS_REPLY', 'LINKEDIN', 'EMAIL') AS channel
+  SELECT DISTINCT campaignId, leadId, IF(type = 'PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY', 'LINKEDIN', 'EMAIL') AS channel
   FROM logs
-  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY')
+  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY')
     AND campaignId IS NOT NULL
 )
 SELECT c.identityId, c.channel,
@@ -227,18 +227,18 @@ Medians, not averages: a few late replies pull the average far up.
 
 ```sql
 WITH first_contact AS (
-  SELECT campaignId, leadId, IF(STARTS_WITH(type, 'LINKEDIN_'), 'LINKEDIN', 'EMAIL') AS ch, MIN(createdAt) AS contacted_at
+  SELECT campaignId, leadId, IF(STARTS_WITH(type, 'PROFESSIONAL_SOCIAL_NETWORK_'), 'LINKEDIN', 'EMAIL') AS ch, MIN(createdAt) AS contacted_at
   FROM logs
   WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND status = 'SUCCESS'
-    AND ((type = 'LINKEDIN_ADD_CONTACT' AND templateId IS NOT NULL)
-      OR type IN ('LINKEDIN_DIRECT_MESSAGE','LINKEDIN_DIRECT_VOICE','GOOGLE_SEND_EMAIL'))
+    AND ((type = 'PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT' AND templateId IS NOT NULL)
+      OR type IN ('PROFESSIONAL_SOCIAL_NETWORK_DIRECT_MESSAGE','PROFESSIONAL_SOCIAL_NETWORK_DIRECT_VOICE','GOOGLE_SEND_EMAIL'))
     AND campaignId IS NOT NULL AND leadId IS NOT NULL
   GROUP BY campaignId, leadId, ch
 ),
 first_reply AS (
-  SELECT campaignId, leadId, IF(type = 'LINKEDIN_HAS_REPLY', 'LINKEDIN', 'EMAIL') AS ch, MIN(createdAt) AS replied_at
+  SELECT campaignId, leadId, IF(type = 'PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY', 'LINKEDIN', 'EMAIL') AS ch, MIN(createdAt) AS replied_at
   FROM logs
-  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY')
+  WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY) AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY')
     AND campaignId IS NOT NULL AND leadId IS NOT NULL
   GROUP BY campaignId, leadId, ch
 ),

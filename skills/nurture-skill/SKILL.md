@@ -44,7 +44,7 @@ Three lanes. Whatever the lane, **read the full thread**, not the last message.
   ```sql
   SELECT leadId, campaignId, MAX(date) AS last_reply FROM logs
   WHERE date >= DATE_SUB(CURRENT_DATE(), INTERVAL 120 DAY) AND campaignId IN ('<id1>','<id2>')
-    AND type IN ('LINKEDIN_HAS_REPLY','GOOGLE_REPLY') AND leadId IS NOT NULL
+    AND type IN ('PROFESSIONAL_SOCIAL_NETWORK_HAS_REPLY','GOOGLE_REPLY') AND leadId IS NOT NULL
   GROUP BY leadId, campaignId
   ```
   then `get_lead_conversations(leadId, identityId)` and `get_conversation_messages` per lead. Same result, string arguments only.

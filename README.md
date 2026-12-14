@@ -190,10 +190,8 @@ The MCP exposes your La Growth Machine workspace to Claude. The skills above orc
 | `rename_campaign` | Rename a campaign (the name must be unique) |
 | `set_campaign_audience` | Assign or change the audience of a campaign that hasn't started yet |
 | `set_campaign_language` / `set_campaign_identity` | Set the language or the sending identity of a draft campaign |
-| `set_campaign_auto_enrich` | Turn auto-enrichment of a campaign's leads on or off |
-| `set_campaign_out_of_office` | Turn out-of-office auto-rescheduling on or off |
+| `set_campaign_setting` | Turn out-of-office rescheduling, "skip already contacted" or "ignore emoji-only replies" on or off (Auto-enrichment is set in the LGM app) |
 | `set_campaign_crm_sync` | Turn HubSpot / Pipedrive sync on or off (campaign must be paused) |
-| `set_campaign_skip_rules` | Turn the "skip already contacted" rule on or off |
 
 **Audiences & leads**
 

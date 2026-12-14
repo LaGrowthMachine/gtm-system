@@ -58,10 +58,8 @@ The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, n
 - `edit_campaign_message` — edit an existing message in a campaign
 - `rename_campaign` — rename a campaign (unique name)
 - `set_campaign_audience` — assign or change the audience of a campaign that has not started yet (`audienceId` from `list_audiences`)
-- `set_campaign_auto_enrich` — toggle auto-enrichment of the campaign's leads
-- `set_campaign_out_of_office` — toggle out-of-office auto-rescheduling
+- `set_campaign_setting` — toggle out-of-office rescheduling, "skip already contacted" (campaign READY or PAUSED) or "ignore emoji-only replies"; Auto-enrichment is turned on in the LGM app
 - `set_campaign_crm_sync` — toggle HubSpot / Pipedrive sync (campaign must be paused, CRM plan required)
-- `set_campaign_skip_rules` — toggle "skip already contacted" (campaign READY or PAUSED)
 
 **Inbox / conversations — read**
 - `get_lead_conversations` — all conversations for a specific lead
