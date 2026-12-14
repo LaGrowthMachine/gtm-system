@@ -10,7 +10,7 @@ You give it a LinkedIn post and a goal:
 
 > "Turn this post into a campaign: [post URL], objective book demos, multichannel."
 
-The skill reads the post, scrapes its likers and commenters into a single La Growth Machine audience named `{Author}_LinkedIn_{date}`, writes the outreach sequence around the post's idea (LinkedIn invite, follow-ups, an objective-driven CTA), and fills a draft campaign with it. You are left with two clicks in La Growth Machine: attach the audience and launch.
+The skill reads the post, scrapes its likers and commenters into a single La Growth Machine audience named `{Author}_LinkedIn_{date}`, writes the outreach sequence around the post's idea (LinkedIn invite, follow-ups, an objective-driven CTA), and builds a draft campaign with it, the audience attached. You review the draft and launch it in La Growth Machine.
 
 No La Growth Machine account? It still writes you the full sequence copy from the post, ready to paste into any tool.
 

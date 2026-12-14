@@ -151,8 +151,7 @@ alongside a read on how well they answer them, without being ranked against a co
   It hands off to `reply-draft-assistant` and `multichannel-campaign-builder`.
 - **Drafting the reply to one specific thread.** That is `reply-draft-assistant`. The
   templates here are reusable team material with variables in them, not a message to send.
-- **Team-wide rep ranking.** Per-identity scores on request only; the team rollup
-  belongs to `team-performance-dashboard`.
+- **Team-wide rep ranking.** Per-identity scores on request only, no team leaderboard.
 - **Revenue attribution.** No deal data exists in a conversation. Use
   the pipeline mode of `campaign-challenger`.
 
@@ -207,8 +206,6 @@ This skill runs standalone with any stack. It also plugs into:
   another skill on its own.
 - **`campaign-challenger` and `multichannel-campaign-builder`** — the rewrite path for
   the sequence messages found to cause objections.
-- **`team-performance-dashboard`** — takes the per-rep rollup this skill deliberately
-  does not duplicate.
 
 ## Stay in the loop
 
