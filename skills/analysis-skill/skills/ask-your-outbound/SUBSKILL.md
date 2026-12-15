@@ -48,7 +48,7 @@ The rules a query must follow (the server enforces some of them, the others keep
 |---|---|
 | It would scan more than the limit | Narrow the window or add a campaign filter, run again |
 | A rule is broken (no date filter, `*`, a table path) | Fix the query, run again |
-| The tool is missing, or access is refused | Stop. Say that this analysis needs the La Growth Machine Ultimate plan or a free trial, and that the team opens the access on the workspace. Offer what `get_campaign_stats` can answer instead (per campaign, since launch). |
+| The tool is missing, or access is refused | Stop. Say that this analysis comes with the La Growth Machine Ultimate plan and that the team opens the access on the workspace. Offer what `get_campaign_stats` can answer instead (per campaign, since launch). |
 
 Two failures in a row on the same question: show the query and the error, and ask how to narrow the question.
 

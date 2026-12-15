@@ -79,7 +79,7 @@ Self-check every message against the checklist in `references/copywriting-rules.
 
 ### Step 5 — Create the draft campaign (LGM MCP path)
 
-Only when the LGM MCP is connected. Follow `references/lgm-campaign-create.md`. In short: build the sequence graph from the channel mix (`get_sequence_graph_guide`, `validate_campaign_sequence`), show it, create the campaign with `create_campaign_with_sequence` and the post's audience, then write each step in `newHtml` with `add_campaign_step_message` (messages, the invitation note). **Confirm before the first write.** On the Basic plan, where creation is refused, duplicate a campaign whose shape matches (`duplicate_campaign`), attach the post's audience with `set_campaign_audience` and fill its steps. The campaign is left a **draft, never launched**.
+Only when the LGM MCP is connected. Follow `references/lgm-campaign-create.md`. In short: build the sequence graph from the channel mix (`get_sequence_graph_guide`, `validate_campaign_sequence`), show it, create the campaign with `create_campaign_with_sequence` and the post's audience, then write each step in `newHtml` with `add_campaign_step_message` (messages, the invitation note). **Confirm before the first write.** On Basic and during the trial, duplicate a campaign whose shape matches (`duplicate_campaign`), attach the post's audience with `set_campaign_audience` and fill its steps. The campaign is left a **draft, never launched**.
 
 ### Step 6 — Handoff
 

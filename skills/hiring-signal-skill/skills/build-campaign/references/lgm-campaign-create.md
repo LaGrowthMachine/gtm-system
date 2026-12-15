@@ -4,8 +4,8 @@ How to turn the approved sequence into a **draft campaign inside LGM** using the
 
 ## Two ways to get the structure
 
-1. **Create it from scratch (default).** `create_campaign_with_sequence` creates the campaign with its whole workflow in one call: steps, channels, delays and conditions. Available on the Pro and Ultimate plans and during the trial.
-2. **Duplicate a campaign (fallback).** On the Basic plan, creating a custom campaign is refused with a sentence saying custom campaigns are not included in the plan. Relay it as is, then duplicate one of the user's campaigns or a catalog template with `duplicate_campaign` and fill it. A duplicated draft can still change shape with `replace_campaign_sequence` when the plan allows it.
+1. **Create it from scratch (Pro and Ultimate).** `create_campaign_with_sequence` creates the campaign with its whole workflow in one call: steps, channels, delays and conditions.
+2. **Duplicate a campaign (Basic and the trial).** Start from one of the user's campaigns or a catalog template: duplicate it with `duplicate_campaign` and fill it. If the creation call answers with a sentence about the plan, relay it as is and duplicate. A duplicated draft can still change shape with `replace_campaign_sequence` when the plan allows it.
 
 Read `get_sequence_graph_guide` once before building or changing a graph: it gives the format, the bricks, their exits and the error codes.
 
@@ -48,7 +48,7 @@ The sequence is already written and approved. Now place it in LGM.
 
 ## The fallback: duplicate and fill
 
-When creation is refused by the plan, or the user wants to start from a campaign as is:
+On Basic and during the trial, or when the user wants to start from a campaign as is:
 
 1. **Find a structural match.** `list_campaigns`; for a few candidates `get_campaign_steps`, and compare with the sequence (same channel mix, similar step count and order). Propose the 1 to 3 closest and let the **user confirm**. If none fits, fall back on the catalog (`list_public_campaigns`).
 2. `duplicate_campaign(campaignId)` makes a draft copy (a number is added to its name: rename it with `rename_campaign`). Work on the copy.

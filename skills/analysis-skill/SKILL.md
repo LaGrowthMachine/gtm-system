@@ -1,6 +1,6 @@
 ---
 name: analysis-skill
-description: "Answers any question about the user's outreach from their full La Growth Machine activity history, across every campaign, step, message and sender identity, for any period: which messages get the most replies, which step loses the most leads, whether an invitation note helps, which replied leads never reached the CRM, which identity performs best. Answers with the user's numbers and one next step. Read-only: never changes a campaign. Use for 'rank my messages by reply rate', 'which step loses the most leads', 'does an invitation note get me more replies', 'compare my sender identities', any 'why' or 'which' question on outreach results. Needs the La Growth Machine Ultimate plan or a free trial. For the weekly review of running campaigns, use performance-skill."
+description: "Answers any question about the user's outreach from their full La Growth Machine activity history, across every campaign, step, message and sender identity, for any period: which messages get the most replies, which step loses the most leads, whether an invitation note helps, which replied leads never reached the CRM, which identity performs best. Answers with the user's numbers and one next step. Read-only: never changes a campaign. Use for 'rank my messages by reply rate', 'which step loses the most leads', 'does an invitation note get me more replies', 'compare my sender identities', any 'why' or 'which' question on outreach results. Comes with the La Growth Machine Ultimate plan. For the weekly review of running campaigns, use performance-skill."
 ---
 
 # Analysis skill
@@ -23,8 +23,8 @@ a doubt comes up, and give one next step. You only read. You run the job step by
    `references/queries.md`.
 3. Check the La Growth Machine MCP: call `list_identities`. If the tool is missing, stop and give the steps of
    `{SKILL_BASE}/README.md`, section "Connect". Auth is a browser sign-in: never ask for an API key.
-4. Check that `ask_your_outbound` is in your tools. If it is not, say that the analysis of the full history needs the
-   La Growth Machine Ultimate plan or a free trial (the team opens the access on the workspace), and offer what
+4. Check that `ask_your_outbound` is in your tools. If it is not, say that the analysis of the full history comes with
+   the La Growth Machine Ultimate plan (the team opens the access on the workspace), and offer what
    `get_campaign_stats` can answer meanwhile.
 
 ## Scope (once, at the first question)

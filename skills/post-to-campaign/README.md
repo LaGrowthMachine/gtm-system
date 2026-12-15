@@ -48,7 +48,7 @@ Then ask Claude, e.g. *"Contact the people who liked and commented on this post:
 - **Scrape likers and commenters** into one merged audience, named for easy retrieval.
 - **Sequence copy calibrated to the post**, in the post's language, LinkedIn-only or multichannel (LinkedIn + email).
 - **Warm-signal framing** that references the post's topic, never the person's like or comment.
-- **Build a draft campaign** from scratch (steps, delays, conditions) and write each step in LGM's message format. On the Basic plan, it duplicates a matching structure instead.
+- **Build a draft campaign** from scratch (steps, delays, conditions) and write each step in LGM's message format. On Basic and during the trial, it starts from a matching campaign instead.
 - **Standalone copy mode** when there is no MCP or no post URL: the full sequence, ready to paste.
 
 ## Going further
@@ -100,4 +100,4 @@ Topics: LinkedIn post outreach, post engagers campaign, scrape post likers, scra
 
 ---
 
-Post to Campaign · version 1.0.0 · maintained by La Growth Machine.
+Post to Campaign · version 1.0.1 · maintained by La Growth Machine.

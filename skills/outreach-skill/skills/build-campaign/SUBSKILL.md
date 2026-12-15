@@ -1,6 +1,6 @@
 ---
 name: build-campaign
-description: "Shared sub-skill. Builds the campaign in La Growth Machine from the approved outline (created from scratch, or duplicated from the user's campaigns or the catalog on the Basic plan), fills its steps with the approved outline and writes the campaign file. Never launches."
+description: "Shared sub-skill. Builds the campaign in La Growth Machine from the approved outline (created from scratch on Pro and Ultimate, or duplicated from the user's campaigns or the catalog on Basic and during the trial), fills its steps with the approved outline and writes the campaign file. Never launches."
 ---
 
 # Build the campaign
@@ -10,10 +10,11 @@ needed with the human, then fills it. The campaign always stays a draft.
 
 ## Two ways to get the structure, in this order
 
-1. **Create it.** `create_campaign_with_sequence` builds the campaign from the outline in one call: its steps,
-   channels, delays and conditions. Available on the Pro and Ultimate plans and during the trial.
-2. **Duplicate it.** On the Basic plan the creation is refused with a sentence saying custom campaigns are not in the
-   plan: relay it as is, then duplicate one of the user's campaigns or a catalog template and fill it.
+1. **Create it.** On the Pro and Ultimate plans, `create_campaign_with_sequence` builds the campaign from the outline
+   in one call: its steps, channels, delays and conditions.
+2. **Duplicate it.** On the Basic plan and during the trial, start from a campaign: duplicate one of the user's
+   campaigns or a catalog template and fill it. If the creation call answers with a sentence about the plan, relay it
+   as is and duplicate.
 
 When neither works (no campaign tools): write the structure for the user to set up in the app (each step with its
 channel, its delay in days, its condition such as "if not connected" or "if no reply", and the message it holds),
@@ -49,7 +50,7 @@ Input: the approved outline (its channels, its number of touches, their order, t
    push (`set_campaign_audience`).
 6. **The CRM sync**, if the human wants it: `set_campaign_crm_sync`.
 
-**If the creation is refused by the plan**, duplicate instead:
+**On Basic and during the trial**, duplicate instead:
 
 1. Propose the 1 to 3 closest campaigns (or the catalog model), each with its shape in one line and what differs from
    the outline. Let the user confirm. Never pick alone.

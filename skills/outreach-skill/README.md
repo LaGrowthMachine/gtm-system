@@ -56,7 +56,7 @@ Two shortcuts are built in:
 | 3 | Keeps the leads that fit your target, each with a reason | Only on the unclear ones |
 | 4 | Picks LinkedIn first, email first or both, from your own results and the industry of the leads | Yes, if emails must be found (it shows the cost first) |
 | 5 | Offers 3 angles (or takes yours), then writes every message | Yes, on the angle and on the messages |
-| 6 | Builds the campaign as a draft: steps, delays and conditions from scratch (duplicated from your closest campaign on the Basic plan), or gives you the exact structure to set up | Yes, on the structure, then before the first write |
+| 6 | Builds the campaign as a draft: steps, delays and conditions from scratch on Pro and Ultimate, from your closest campaign or a template on Basic and during the trial, or gives you the exact structure to set up | Yes, on the structure, then before the first write |
 | 7 | Writes the personal part of each lead's messages | Yes, you review the table |
 | 8 | Pushes the leads into the campaign's audience | Yes, before attaching the audience |
 | 9 | Tells you what to check before you launch | No |
@@ -71,4 +71,4 @@ https://github.com/LaGrowthMachine/gtm-system.
 
 ---
 
-Outreach skill · version 0.1.3 · maintained by La Growth Machine.
+Outreach skill · version 0.1.4 · maintained by La Growth Machine.
