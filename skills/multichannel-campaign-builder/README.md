@@ -90,4 +90,4 @@ Topics: multichannel outbound campaign, outreach sequence builder, cold email se
 
 ---
 
-Multichannel Campaign Builder · version 1.0.0 · maintained by La Growth Machine.
+Multichannel Campaign Builder · version 1.0.1 · maintained by La Growth Machine.

@@ -89,4 +89,4 @@ https://github.com/LaGrowthMachine/gtm-system for anything in the agent itself.
 
 ---
 
-Hiring Signal skill · version 0.4.0 · maintained by La Growth Machine.
+Hiring Signal skill · version 0.4.1 · maintained by La Growth Machine.

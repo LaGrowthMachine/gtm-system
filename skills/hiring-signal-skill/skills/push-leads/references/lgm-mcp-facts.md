@@ -69,12 +69,12 @@ is in a campaign, the status values returned by `get_campaign`, `excludeContacte
 | `<var name="customAttribute1" default="..."/>` | Accepted: the default text is used when the lead has no value |
 | `get_campaign_stats` | Large payload: it carries the HTML of every step |
 
-## Creating a campaign from scratch, 2026-12-14 (from the tool descriptions, not tested yet)
+## Creating a campaign from scratch, 2026-12-14 (tested on 2026-12-14 in our workspace)
 
 | Fact | Source |
 |---|---|
 | `create_campaign_with_sequence` creates a draft (READY) with its whole graph: steps, delays, conditions | Tool description and `get_sequence_graph_guide` |
-| Plans | Pro, Ultimate and the trial. On Basic the call is refused with a sentence to relay as is; `duplicate_campaign` stays possible (PMM Insight, cards MCP server and Sequence Builder) |
+| Plans | Pro and Ultimate. On Basic and during the trial, start from a campaign: duplicate one of the user's campaigns or a catalog template with `duplicate_campaign`, then fill it. If the creation call answers with a sentence about the plan, relay it as is |
 | Not creatable | A/B steps, voice messages, X steps, webhooks, the "on reply" exits |
 | `validate_campaign_sequence` | Checks a graph without writing; lists every broken rule with a fix |
 | `replace_campaign_sequence` | Changes the graph of a draft only, with `expectedSequenceModifiedAt` from `get_campaign_sequence` |

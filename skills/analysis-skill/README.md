@@ -17,13 +17,13 @@ one next step. **It only reads: nothing changes in your campaigns without you.**
 
 | Connector | Needed for | Claude / Cowork | Claude Code |
 |---|---|---|---|
-| La Growth Machine MCP, with `ask_your_outbound` | Required: everything (Ultimate plan or trial, see below) | Settings → Connectors → Add custom connector → `https://mcp.lagrowthmachine.com` | `claude mcp add --transport http lgm https://mcp.lagrowthmachine.com` |
+| La Growth Machine MCP, with `ask_your_outbound` | Required: everything (Ultimate plan, see below) | Settings → Connectors → Add custom connector → `https://mcp.lagrowthmachine.com` | `claude mcp add --transport http lgm https://mcp.lagrowthmachine.com` |
 
 The first call opens a browser tab to sign in. **There is no API key to copy, and you should never paste one in the
 chat.**
 
-**Plan:** the full history (the `ask_your_outbound` tool of the MCP) comes with the La Growth Machine Ultimate plan
-and the free trial. Our team opens the access on your workspace. Without it, the agent tells you and answers what it
+**Plan:** the full history (the `ask_your_outbound` tool of the MCP) comes with the La Growth Machine Ultimate plan.
+Our team opens the access on your workspace. Without it, the agent tells you and answers what it
 can from the campaign stats.
 
 ## 3. Run
@@ -66,4 +66,4 @@ https://github.com/LaGrowthMachine/gtm-system.
 
 ---
 
-Analysis skill · version 0.1.1 · maintained by La Growth Machine.
+Analysis skill · version 0.1.2 · maintained by La Growth Machine.

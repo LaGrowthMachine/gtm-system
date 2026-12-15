@@ -180,7 +180,7 @@ The MCP exposes your La Growth Machine workspace to Claude. The skills above orc
 
 | Tool | What it does |
 |---|---|
-| `create_campaign_with_sequence` | Build a draft campaign from scratch: steps, delays and conditions, never launched (Pro, Ultimate and trial) |
+| `create_campaign_with_sequence` | Build a draft campaign from scratch: steps, delays and conditions, never launched (Pro and Ultimate. On Basic and during the trial, start from a campaign with `duplicate_campaign`) |
 | `validate_campaign_sequence` | Check a sequence before the campaign is created |
 | `get_campaign_sequence` | The full sequence of a campaign: steps, delays, conditions |
 | `replace_campaign_sequence` | Replace the sequence of a draft campaign |
