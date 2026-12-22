@@ -2,10 +2,6 @@
 
 How to score and pressure-test an outbound message — a cold email or a LinkedIn message — against copywriting standards. This is the absolute, best-practice check (is the copy good?). The comparative check — how the copy stacks up against the user's own past campaigns — is a separate concern.
 
-Used in two places:
-- `multichannel-campaign-builder` — a light self-check on every message it generates.
-- `campaign-challenger` — the best-practice baseline, especially when the user has no past campaigns to compare against.
-
 ## Step 1 — Detect the campaign type
 
 The benchmark targets depend on the campaign type. Detect it before scoring.
@@ -66,4 +62,4 @@ Any 🚨 must be rewritten before the message ships.
 
 Produce: the campaign type + targets; the 12 dimension scores with excerpts; the penalties applied; the accuracy breakdown; the overall score (1–10); and the top 3–5 transformation priorities — the changes that will most improve replies and credibility.
 
-When used as a self-check inside `multichannel-campaign-builder`, keep it lightweight: flag only messages scoring below 7/10, and rewrite those before output. When used inside `campaign-challenger`, produce the full breakdown.
+When used as a self-check on messages a skill just wrote, keep it lightweight: flag only messages scoring below 7/10, and rewrite those before output. When the user asks for a review of a campaign, produce the full breakdown.

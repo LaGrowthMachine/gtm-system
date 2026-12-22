@@ -12,7 +12,8 @@ Growth Machine.
 
 | Mode | When | What each step of the campaign holds |
 |---|---|---|
-| **Personalised** (the default of the agent) | The agent writes for each lead: there is a signal or facts per lead worth using | `{{customAttributeN}}` only. The attribute holds the whole message of that lead, written at step 7 from this outline. |
+| **Personalised, lead versions** (the default of the agent) | The agent writes for each lead and the campaign is a draft when the leads are pushed (Trial, Pro, Ultimate) | The fallback version of the message, as a final text. Each lead gets a version of the step, written after the push from this outline. |
+| **Personalised, custom attributes** | The same, when the leads join a campaign that runs or the plan is Basic | `{{customAttributeN}}` only. The attribute holds the whole message of that lead, written at step 7 from this outline. |
 | **Template** | The user does not want per-lead messages, or the leads carry no usable fact | The final text, the same for everyone. `{{firstname}}` is the only variable. |
 
 Ask when the brief does not say it: "One message written for each lead, or the same message for everyone with their
@@ -32,7 +33,7 @@ Read the context loaded at Setup first (what we sell, to whom, how we write). Ta
 - **The signal**: the reason to write to these people now. If there is none, say so: the campaign is cold.
 - **The campaign type**: `cold-outbound` (no signal), `social-selling` (a social intent signal exists) or
   `employee-advocacy` (engagers of a colleague's posts).
-- **The channel mix**: LinkedIn + email (default), email only, LinkedIn only.
+- **The channel mix**: LinkedIn + email, email only or LinkedIn only. From the request or the channels already picked; when neither says, ask.
 - **The language** of the leads.
 
 ## Step 2. Load the rules
@@ -74,9 +75,10 @@ Then, in personalised mode, give each message its frame for step 7:
 - **What it says**: the reason, the offer, the proof, the question it ends on. This is fixed for every lead.
 - **What changes per lead**: which fact of the lead or of the signal it opens on, and how the tension ties to their
   case. Never a sentence to fill in: the whole message is rewritten per lead in natural words.
-- **The custom attribute** of the step (one per message step, plus one for the email subject when it changes per
+- **The custom attribute** of the step, custom attributes output only (one per message step, plus one for the email subject when it changes per
   lead, plus one review attribute that is never shown) and its maximum length.
-- **The fallback version**: the full message for a lead with no usable fact. It must stand on its own.
+- **The fallback version**: the full message for a lead with no usable fact. It must stand on its own. In the lead
+  versions output it is the shared message of the step.
 - **Branches** when the target mixes profiles that do not read the same message (a seller and a builder, two
   industries): one frame per branch, and the rule that picks the branch of a lead.
 

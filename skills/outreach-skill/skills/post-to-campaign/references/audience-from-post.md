@@ -70,4 +70,4 @@ If `list_audiences` does not show the name yet, the create call has not been pro
 ## What the MCP cannot do here
 
 - **No audience ID on creation** → resolve it by name with `list_audiences` before any tool that needs an `audienceId` (covered above).
-- **No tool to attach the audience to a campaign, and no launch tool.** The skill stops at "audience scraped + draft campaign filled"; attaching the audience to the campaign and launching are done by the user in the LGM app.
+- **No launch tool, on purpose.** The skill stops at "audience scraped + draft campaign filled + audience attached" (`set_campaign_audience`, the campaign must be READY, then read back with `get_campaign`); launching is done by the user in the LGM app.

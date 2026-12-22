@@ -5,7 +5,7 @@ description: "Reads the website of a company to understand what it sells and to 
 
 # Read a company
 
-A message that says "an agent that finds your leads" could go to anyone. A message that says who those leads are
+A message that says "a tool that saves your team time" could go to anyone. A message that says who those leads are
 was written for this company. This skill reads the website and brings back, in a few lines, what the company sells
 and to whom.
 

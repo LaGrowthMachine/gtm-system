@@ -12,6 +12,7 @@ A CTA passes if:
 - ✅ The reply it asks for fits in one word or one sentence
 - ✅ It is specific — it could not be sent to 1,000 random people
 - ✅ No urgency, no implicit pressure
+- ✅ Any resource it offers (a guide, a benchmark, a template) exists and is named in the campaign file. Never promise a piece that has not been made
 
 If a CTA fails any of these, rewrite it.
 
@@ -80,10 +81,12 @@ CTAs must evolve — **never the same type twice in a row.**
 
 | Step | Recommended type |
 |---|---|
-| Step 1 (first touch) | Insight or Benchmark |
+| Step 1 (first touch) | Email: Insight or Benchmark. LinkedIn message: Diagnostic or Trigger-Based |
 | Step 2 (follow-up, deepen) | Resource |
 | Step 3 (follow-up, shift) | Diagnostic Question or Comparison Mirror |
 | Step 4+ (late follow-up) | Soft proof; a 15-min ask is acceptable once trust exists |
+
+In a sequence of 3 messages or fewer, the 15-minute ask goes in the last message, never earlier.
 
 Across the sequence the ask can get slightly more direct — never more desperate. Just more specific and more value-loaded.
 

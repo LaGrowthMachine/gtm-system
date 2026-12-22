@@ -28,10 +28,12 @@ and, when the campaign needs it, written for.
    - Running, in a routine: go on only if the campaign file says the routine is approved and that pushing while the
      campaign runs is allowed. Otherwise stop.
 3. **Check each lead** before any call: it has a LinkedIn URL or an email. Every custom attribute the campaign
-   declares is there and not empty. A lead with a missing attribute is not pushed.
+   declares is there and not empty (a campaign in lead versions declares none). A lead with a missing attribute is not
+   pushed.
 4. **Read the audience once** with `get_audience_leads` and note who is already in it. Then look each lead up with
    `search_lead` (LinkedIn URL first, email otherwise).
-   - Already in this audience: nothing to do, skip.
+   - Already in this audience: nothing to do, skip. To change the custom attributes of leads already there, see
+     "On Basic: custom attributes" in `{SKILL_BASE}/skills/write-lead-messages`.
    - Exists in the workspace and is involved in another campaign: leave it out and say so. Its custom attributes
      would be overwritten.
    - Exists in the workspace with no campaign: push **with its `leadId`**. Without it the lead is treated as a

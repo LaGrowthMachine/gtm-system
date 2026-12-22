@@ -25,17 +25,27 @@ fix a weak outline.
 
 Where this file and a rule file differ, this file wins.
 
+An approved outline wins over the rule files on what it sets: a validated outline the agent follows, or the
+sequence the user approved. Where it opens on a question, names the offer or adds a P.S., keep it and do not
+"fix" it. A sequence or a copy the user asks for wins over the outline. The rule files still apply to everything
+the outline leaves open: length, forbidden phrases, anti-AI tells, one ask per message.
+
 ## What changes when an agent writes per lead
 
-Two ways to write a campaign, and only two:
+Three ways to write a campaign:
 
 - **A message per lead.** Each step of the campaign holds one custom attribute (`{{customAttributeN}}`) and nothing
   else. The attribute holds the whole message of that lead, written from the outline. The outline is a frame, not a
   text with blanks to fill.
 - **The same message for everyone.** Each step holds the final text. `{{firstname}}` is the only variable.
+- **Lead versions** (Trial, Pro and Ultimate plans). Each step keeps its shared message, and a lead or a group of
+  leads gets its own version of the step, sent instead of it. The shared message of the step is the fallback text. A
+  lead with no usable fact keeps the shared message on a campaign the user hands over; while an agent builds a
+  sequence, it gets the message of its group as its version (`personalize`, "A lead with no usable fact"). Written by
+  `personalize` (output "lead versions") and `write-lead-messages`.
 
-Never a fixed text with a custom attribute in the middle of it. Every message has a fallback version, used when no
-usable fact exists for a lead: a step never ships empty. The rules apply to the message as the lead reads it.
+Never a fixed text with a custom attribute in the middle of it. With custom attributes, every message has a fallback
+version, used when no usable fact exists for a lead: a step never ships empty. The rules apply to the message as the lead reads it.
 
 ## House style, in every language
 
@@ -49,9 +59,9 @@ usable fact exists for a lead: a step never ships empty. The rules apply to the 
 
 These rules also apply to any example of copy shown to the user, in any language.
 
-## What our own campaigns add
+## What real campaigns add
 
-Drawn from 71 campaigns across the three La Growth Machine workspaces. These complete the rule files.
+Drawn from 71 real outreach campaigns. These complete the rule files.
 
 | # | Do | Do not |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Angle Framework
 
-How to find the angles a campaign will run on — **before** writing any copy. An angle is the pain, trigger or tension a message leans on. Generate **exactly 3 distinct angles**, each targeting a different reason the prospect would stop and read.
+How to find the angles a campaign will run on — **before** writing any copy. An angle is the pain, trigger or tension a message leans on. Generate **exactly 3 distinct angles**, each targeting a different reason the prospect would stop and read. These are the angles of a new sequence. The message angles proposed for the leads of a campaign that already exists are counted by the skill that proposes them (two or three, from the data of the leads).
 
 Skipping this step is the most common reason a campaign feels generic: the copy is fine, but it leans on a weak or obvious angle.
 

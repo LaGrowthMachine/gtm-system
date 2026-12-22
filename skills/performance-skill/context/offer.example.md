@@ -7,7 +7,7 @@
 
 1. **What you sell, in one line**: a multichannel outreach platform (LinkedIn, email, voice) that runs the campaigns,
    the conversations and the follow-up, and that you can drive from Claude or ChatGPT through its MCP.
-2. **What you do not do**: no lead database and no list building of its own (it connects to Clay, Apollo, Cognism);
+2. **What you do not do**: no promise that its own database replaces yours (LGM Database covers part of the source; it also connects to Clay, Apollo, Cognism);
    not a CRM (it syncs with HubSpot and Pipedrive); no promise of a reply rate.
 3. **Who you sell to**: heads of sales, founders and growth or RevOps leads of B2B companies of 10 to 200 people,
    mostly SaaS, agencies and B2B services, in Europe and North America.

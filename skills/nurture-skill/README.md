@@ -2,7 +2,7 @@
 
 > Turns the replies your outbound did not convert yet ("not now", "happy to connect", went quiet) into a running nurture wave: the right content for each lead, written onto the lead, and a campaign that carries the touches every six weeks.
 
-Maintained by [La Growth Machine](https://lagrowthmachine.com). Free to use. Updated: 2026-09-11.
+Maintained by [La Growth Machine](https://lagrowthmachine.com). Free to use. Updated: 2026-12-22.
 
 Built with the La Growth Machine Creator cohort. Thanks to **Nicolas Baechel**, **Roxane Leroy** and **Fırat Berber** for the use cases and the rules that shaped it: nurture on a six-week rhythm, ask before you send content, never pitch-slap, and pick social proof that looks like the lead.
 
@@ -101,4 +101,4 @@ Topics: lead nurturing, nurture sequence, not now replies, follow-up cadence, re
 
 ---
 
-Nurture skill · version 1.0.0 · maintained by La Growth Machine.
+Nurture skill · version 1.0.1 · maintained by La Growth Machine.

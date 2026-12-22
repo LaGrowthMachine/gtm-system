@@ -17,7 +17,7 @@ The first email has one job: earn the right to a second message. Not to pitch, n
 - Creates mild curiosity, or names a topic they care about.
 - Never: "quick question", "following up", product names, superlatives.
 - Test: would a colleague send this subject to another colleague? If yes, it works.
-- Each email in a sequence has a different subject.
+- Follow-ups go in the same thread, with no new subject. A new subject only when an email opens a new thread on purpose.
 
 ## Email structure
 

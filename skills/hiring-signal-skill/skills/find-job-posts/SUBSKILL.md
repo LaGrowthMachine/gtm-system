@@ -15,7 +15,9 @@ From the campaign file:
 - the roles to watch (for example "GTM Engineer", "Revenue Operations");
 - the location;
 - the company size and the industries that count, if any;
-- how far back to look: the last 24 hours, the last week or the last month.
+- how far back to look. The LinkedIn search filters by the last 24 hours, the last week or the last month: another
+  period takes the next longer filter, then keeps only the posts published inside it. Beyond a month, say that
+  LinkedIn covers the last month and the career pages the rest.
 
 ## Step 1. Search, on two sources
 
@@ -65,7 +67,7 @@ Jose, Palo Alto. Add the official region name as one more location.
    text, keep the aggregator's text, write its URL and its date as the source, and check that the post is less old
    than the period of the campaign. Mark it "aggregator only" in the review attribute.
 
-Checked from this repository on 2026-11-18: both APIs answer with the fields above. One Firecrawl search on
+Checked on 2026-11-18: both APIs answer with the fields above. One Firecrawl search on
 "Head of Growth" in San Francisco returned 5 posts with the exact title.
 
 **LinkedIn.** It gives the headcount and the LinkedIn id of the company. Its keyword search is loose: put the roles
@@ -85,7 +87,7 @@ in quotes and still expect neighboring titles. Call the Apify actor `cheap_scrap
 
 For every post, whatever its source:
 
-- **Keep only the posts of the period** the campaign sets (30 days by default). A post still open after that is
+- **Keep only the posts of the period** the campaign file sets (asked at the first campaign, never assumed). A post still open after that is
   left out. **The date of the board is the reference**: LinkedIn re-posts offers, so its date can be weeks younger.
 - **Get the headcount**, in this order: the public LinkedIn page of the company (the Apify MCP tool
   `apify--web-fetch`, formats among `markdown`, `html`, `text`, `links`, `raw`: ask for `text` and `links`, then look
@@ -108,8 +110,7 @@ $0.005 per start and $0.0007 per job, so a run capped at 30 to 50 posts costs ab
 
 ## Step 2. Read every post and score it
 
-The title is not enough. In the first test, 1 "GTM Engineer" post out of 5 was about the website and had nothing
-on outreach. 
+The title is not enough.  
 
 Fetch `jobDescription` for every post and score it against the missions your offer covers: the outline
 (`{SKILL_BASE}/references/hiring-signal-outline.md`, "How a post is scored") and `mission-families.md`, both set up from your
@@ -135,10 +136,6 @@ For each company kept:
   company sells to.
 - **A stated principle on human review**, when the post has one.
 - **The date of the post** and the headcount of the company.
-
-In the first test, on 5 posts: 2 strong, 2 partial, 1 none. 1 post named the reporting line, 3 named the team, 3
-named the tools, 2 gave a deadline. None described the interview process. The post does not give the name of the
-hiring manager: the poster field was empty on all 10.
 
 The second run (2026-11-18, "Head of Growth", same area): 30 posts, 26 companies. The LinkedIn keyword search is loose:
 most titles were neighbors (Head of Marketing, VP Revenue Marketing, Director of Growth Marketing). 11 companies had 200

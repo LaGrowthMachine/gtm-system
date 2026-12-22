@@ -20,10 +20,14 @@ gets sharper run after run.
 
 ## Input
 
-- The leads of `get-leads`, from any source (not enriched yet).
+- The leads found by the step of the agent that finds them, from any source (not enriched yet).
 - The target and its lists: from the campaign or target file when one exists (`campaigns/<audience or campaign
   name>.md` in the folder the user works in); on a first run, build them from the brief and save them at the end.
   Job titles, seniority, functions and location. What excludes a lead.
+- In a hiring campaign, the leads are the people who own the hire (a Head of Sales, a founder), not the role
+  posted. Judge them against "Titles that count", never against the roles posted. A file that lists only the
+  roles posted (the older hiring files: "Roles", "Neighbouring roles"): judge who owns the hire: the founder in a small
+  company, the head of the function above the role in a bigger one, then propose the titles kept as "Titles that count" at the end.
 - The number of matches the user asked for.
 
 ## Step 1. Say what the data can judge
@@ -75,7 +79,7 @@ If the review bucket is large, the cause is usually upstream: the target is too 
 which.
 
 When the user's target leaves out a profile the context ranks as a priority (for example an individual contributor
-the persona file names as a buyer), say it once and let the user decide.
+the context names as a buyer, in the persona or the offer), say it once and let the user decide.
 
 ## Step 5. Top up until the number is reached (a search only)
 
@@ -83,7 +87,7 @@ Skip this step when the source is a fixed list or an audience: there is nothing 
 
 If there are fewer matches than requested:
 
-1. Ask for more leads with the same target and a wider source (a wider search, another post), through `get-leads`.
+1. Ask for more leads with the same target and a wider source (a wider search, another post), through the step of the agent that found them.
 2. Sort the new leads the same way. Skip the ones already seen.
 3. Stop when the number is reached, after 3 rounds or when a round brings no new match. Then say how many matches
    exist and why the number was not reached.

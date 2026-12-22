@@ -14,10 +14,15 @@ One page read by the Apify fetch is enough for most companies. Do not start with
 
 ## How it is called
 
-| Where | How | Checked |
+Use what your client has. Look at your tools first: never ask the user which ones are connected.
+
+| What your client has | How | Checked |
 |---|---|---|
-| Claude Code | The `firecrawl` command line, signed in with your own Firecrawl account | Yes, 2026-11-17 |
-| Claude, Cowork, another client | The Firecrawl MCP, once you connect it | Not checked |
+| The Firecrawl MCP (Claude, Cowork, Grok, Cursor or any client that connects MCP servers) | Its map, search and scrape tools, with the same inputs as below | Not checked yet |
+| A shell and the `firecrawl` command line, signed in with your own Firecrawl account (Claude Code, Grok, Cursor) | The commands below | Yes, 2026-11-17 |
+| Neither | Say that Firecrawl is not connected and go on with the Apify fetch alone | |
+
+With the command line:
 
 ```
 firecrawl --status                                          the sign-in and the credits left
@@ -32,7 +37,7 @@ Write the output in a working folder that is never shared (`local/` of your proj
 One credit per page read and one per search of a site. A web search costs about 4 credits. The plan decides the credits per
 cycle and the requests per minute. A sourcing run on job posts used 24 credits (2026-11-18): the
 credits go fast when several agents share the account. Check
-`firecrawl --status` before a batch and say the number of pages before starting.
+the credits left (`firecrawl --status` with the command line) before a batch and say the number of pages before starting.
 
 ## What the first test showed (2026-11-17)
 

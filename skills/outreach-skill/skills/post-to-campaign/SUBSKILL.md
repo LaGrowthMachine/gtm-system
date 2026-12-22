@@ -8,7 +8,7 @@ tags: [building, writing]
 
 # Post to Campaign
 
-Turns a single LinkedIn post into a ready-to-launch La Growth Machine campaign: it reads the post, scrapes the people who liked and commented into one audience, and fills a draft campaign whose copy is calibrated to the post and your objective. You attach the audience and launch.
+Turns a single LinkedIn post into a ready-to-launch La Growth Machine campaign: it reads the post, scrapes the people who liked and commented into one audience, and fills a draft campaign whose copy is calibrated to the post and your objective, with that audience attached. You review and launch.
 
 ## Authority — read this first
 
@@ -33,11 +33,11 @@ Do not re-derive these from scratch when the file already covers them. Ask the u
 Two layers, so it is useful with or without La Growth Machine:
 
 - **Standalone (no LGM needed):** from the post's content and your objective, it writes the full outreach sequence copy, ready to paste into any tool.
-- **With the LGM MCP connected:** it also scrapes the post's likers and commenters into a single audience and fills a draft campaign with that copy, so the only thing left to do is attach the audience and hit launch.
+- **With the LGM MCP connected:** it also scrapes the post's likers and commenters into a single audience and fills a draft campaign with that copy, attaches that audience to it, so the only thing left to do is review and hit launch.
 
 ## Workflow
 
-### Step 1 — Gather the brief (ask in English, no em-dash)
+### Step 1 — Gather the brief (ask in the user's language, no em-dash)
 
 Ask only for what is missing, in one message, then proceed:
 
@@ -98,14 +98,14 @@ Everything is ready in La Growth Machine:
 • Campaign: https://app.lagrowthmachine.com/campaigns/{campaignId} (draft)
 • Audience: "{audienceName}" is importing in your Audiences view: https://app.lagrowthmachine.com/audiences
 
-Heads up: this draft was duplicated from "{seedCampaignName}", so it still points at that campaign's audience. Before launch you MUST detach that audience and attach "{audienceName}" instead, or the sequence goes to the wrong people. Then review the copy and launch. Nothing is sent until you do.
+This draft was duplicated from "{seedCampaignName}": its audience is now "{audienceName}" (read back), renamed "{campaignName}". Check its language and CRM sync, review the copy and launch. Nothing is sent until you do.
 ```
 
 Two things the skill cannot do and must flag every time:
-- **The duplicated draft carries the seed campaign's audience.** The MCP cannot swap it, so warn the user explicitly to detach the seed's audience and attach the new one. This is the single most dangerous silent failure: launching sends to the seed's leads, not the post's engagers.
+- **The duplicated draft carries the seed campaign's audience until it is replaced.** Replace it with `set_campaign_audience` (the campaign must be READY) and read it back with `get_campaign`. If the read-back still shows the seed's audience, say it in capitals: launching would send to the seed's leads, not the post's engagers.
 - **Lead count is a snapshot.** The scrape returns no audience ID; `list_audiences` resolves it by name and gives the current `size`, which keeps growing while the import runs. Quote it as provisional and point to the Audiences view for the final count.
 
-The remaining steps (swapping the audience and launching) are done by the user in LGM, because the MCP cannot bind an audience to a campaign or start it, so the skill deliberately stops at a reviewed draft. Also tell the user the draft kept the seed's name (and often its `language` flag): renaming is a manual step in the app, the API cannot do it.
+Launching is done by the user in LGM: the skill deliberately stops at a reviewed draft. A duplicated draft keeps the seed's name, language and CRM sync: rename it with `rename_campaign` and set the language and the CRM sync with `set_campaign_language` and `set_campaign_crm_sync`, with the user's agreement.
 
 ### When only the copy was produced (no MCP, or no post URL)
 

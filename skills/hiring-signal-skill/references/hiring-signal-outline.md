@@ -133,7 +133,7 @@ How the 10 steps of the model campaign map to the attributes:
 
 The model campaign to duplicate is shared by La Growth Machine: « Template Hiring Signal | Apify x La Growth Machine »,
 https://app.lagrowthmachine.com/campaigns_shared/6afd83a77b678cc317a833c6 (id `6afd83a77b678cc317a833c6`, no lead in
-its audience). Its 10 steps already hold these variables, so a copy needs no message edit. A copy keeps the audience,
+its audience). Its 10 steps already hold these variables, so a copy in custom attributes needs no message edit. In lead versions, replace each variable with the fallback text of its message and the subject of email 1 with its fallback subject (step 0b of the skill, task 5). A copy keeps the audience,
 the sender, the language and the CRM sync of its source: set them right after (`{SKILL_BASE}/skills/build-campaign`).
 
 ## The sequence

@@ -71,7 +71,7 @@ Apply `references/quality-check.md` as a self-check on each message. Specificall
 
 - No em-dashes (`—`, `–`, `---`, `--`) — replace with comma + new sentence.
 - No punctuation glued to URLs (`https://...` followed by `.`, `,`, `!`) — these break link detection.
-- One question max per message; zero for FIRM_NO / exits.
+- One question max per message; zero for FIRM_NO (a firm no from the lead) and exits.
 - Banned phrases absent (see `base-copywriting-rules.md`).
 - Email subjects all distinct.
 - CTA progression respects the framework (no repeat type, no meeting ask in step 1).
@@ -109,7 +109,7 @@ Subject: [subject line]
 
 One code block per message. The label line is plain Markdown; the message body is inside triple backticks (this is what gives the user a working copy button on each block).
 
-**Then, render the recap+CTA widget** with `visualize:show_widget`. The widget carries the sequence-overview table (read-only, no copyable text) + the LGM CTA. The messages themselves stay above as fenced code blocks — they never go inside the widget.
+**Then, render the recap+CTA widget** with `visualize:show_widget`. A client without that tool (Claude Code, Grok, another agent) shows the same recap as a markdown table, then the CTA as one sentence with its prompt to copy. The widget carries the sequence-overview table (read-only, no copyable text) + the LGM CTA. The messages themselves stay above as fenced code blocks — they never go inside the widget.
 
 Call `visualize:show_widget` with:
 

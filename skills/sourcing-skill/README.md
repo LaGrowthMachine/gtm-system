@@ -73,4 +73,4 @@ https://github.com/LaGrowthMachine/gtm-system.
 
 ---
 
-Sourcing skill · version 0.1.1 · maintained by La Growth Machine.
+Sourcing skill · version 0.1.2 · maintained by La Growth Machine.

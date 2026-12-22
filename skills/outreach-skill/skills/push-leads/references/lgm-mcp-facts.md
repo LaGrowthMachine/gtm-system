@@ -30,7 +30,7 @@ is in a campaign, the status values returned by `get_campaign`, `excludeContacte
 |---|---|
 | A Sales Navigator URL with a company filter and a boolean title filter | Works. The company goes in as `urn:li:organization:<LinkedIn company id>`. |
 | Time | The call returns at once with an empty audience. 17 people were in it about 4 minutes later, 6 to 20 minutes in later runs. Check with `get_audience`. |
-| The URL encoding | The values inside the query must be encoded twice (`urn%253Ali%253Aorganization%253A<id>`). Encoded once, the import returns nobody, with no error. The pattern is in the `find-contacts` skill. |
+| The URL encoding | The values inside the query must be encoded twice (`urn%253Ali%253Aorganization%253A<id>`). Encoded once, the import returns nobody, with no error. |
 | An import into an audience that exists | The people are added to it. A working audience grows run after run: 33 to 190 people in one day of tests. |
 | `list_audiences` | Returns every audience of the workspace, about 80 KB. Search the audience name in the full text to get its id. |
 | What comes back | First name, last name, company, exact job title, LinkedIn URL, location. No email. |
@@ -65,11 +65,11 @@ is in a campaign, the status values returned by `get_campaign`, `excludeContacte
 | A copy of a catalog template | No audience (`get_campaign` shows no audience field until `set_campaign_audience`), the identity may be disconnected, language French, CRM sync on |
 | `get_campaign` on the catalog template id | 404 |
 | `get_campaign_messages` on a fresh catalog copy | 0 messages: fill the steps with `add_campaign_step_message` |
-| `get_campaign_steps` | Lists the message steps only. The LinkedIn invitation step is not listed and its note cannot be written |
+| `get_campaign_steps` | Lists the message steps only. On 2026-11-25 the LinkedIn invitation step was not listed. **Since then (checked 2026-12-21 on two draft campaigns)**: an invitation that carries a note is listed with its `stepId` (type `PROFESSIONAL_SOCIAL_NETWORK_ADD_CONTACT`, `hasMessage: true`), with its branches (`previousSteps`, `nextSteps`). An invitation without a note is still not listed. Writing a lead's version of a note works (tested 2026-12-21 on a draft campaign, `write_lead_messages`, read back TO_SEND) |
 | `<var name="customAttribute1" default="..."/>` | Accepted: the default text is used when the lead has no value |
 | `get_campaign_stats` | Large payload: it carries the HTML of every step |
 
-## Creating a campaign from scratch, 2026-12-14 (tested on 2026-12-14 in our workspace)
+## Creating a campaign from scratch, 2026-12-14 (tested on 2026-12-14 in a La Growth Machine workspace)
 
 | Fact | Source |
 |---|---|

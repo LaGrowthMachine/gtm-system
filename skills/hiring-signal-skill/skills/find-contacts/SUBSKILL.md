@@ -31,7 +31,7 @@ Write to the person who owns the problem, never to HR.
 | Under 10 people | The founder or the CEO, almost always. | |
 | 10 to 30 | It depends on what the search finds. A full-time person who runs sales, revenue, growth or go-to-market (a head of sales, a head of growth, a founding GTM): that person, before the CEO. Nobody else found: the founder or the CEO. | Read the profile of the person before keeping them (step 3). |
 | 30 to 200 | The role the post names. Otherwise the head of the team the role serves (sales, revenue, growth). Past 30 people the CEO rarely handles this: do not fall back on the CEO. | When the role the post names is not found, the campaign can ask in its last message whether it should go to that role. |
-| Over about 200 (left out of our own campaigns for now) | Look inside the unit the post is for (a region, a segment, a product line). The head of that department first, then the head of the function there (marketing, revenue operations). | Up to two people, when both own a part of the problem. |
+| Over about 200 | Look inside the unit the post is for (a region, a segment, a product line). The head of that department first, then the head of the function there (marketing, revenue operations). | Up to two people, when both own a part of the problem. |
 
 **When the title the post names is not found**, do not fall back at once. Titles differ from one company to the
 next: a "CRO" can be a chief commercial officer, a president or a head of revenue. Run one wider search on the
@@ -117,27 +117,3 @@ One row per company: the person kept, the job title, why this one, the email or 
 what is still missing to reach them. These rows stay in the conversation or in a file under `local/`. Never
 elsewhere in the repository.
 
-## What the tests showed (2026-11-17)
-
-Five companies that were hiring a GTM engineer or a RevOps lead.
-
-| Tool | Result |
-|---|---|
-| Sales Navigator search imported with the MCP | **The best result.** On one company: 17 people about 4 minutes after the call, every one with an exact job title and a LinkedIn URL. Among them the director of revenue operations, the head of growth, the chief revenue officer and a VP of sales. Also in the list: a recruiter, an intern, an investor. The ranking of step 3 is needed. One person was already in the workspace. |
-| Apify employee search (`memo23/linkedin-company-employees-scraper`) | Usable, with noise. With company names: 36 rows for 4 companies in 22 seconds, 6 with a job title, among them a head of growth, a chief revenue officer and a VP of GTM operations. The right person in 3 companies out of 4, nobody for the smallest. 30 rows had no title and were billed anyway: $0.15 in all. With LinkedIn company URLs instead of names, only 1 company out of 5 answered. |
-| Apify employee search (`harvestapi/linkedin-company-employees`) | Refused on the free Apify plan: "free user run limit exceeded", 0 result. |
-| Company mode of the Apify lead finder | Worked: 13 people for 5 companies in 34 seconds, 12 with a job title and an email, none with a LinkedIn URL. The people are not chosen by seniority: a head of marketing next to a customer success manager. One company returned nobody. Real cost: $0.41, billed by the contact scraper it calls. |
-| Search by job title inside one company (`find-leads`) | Not usable: 6 people, 4 with no job title, 1 from another company. |
-
-The profile reader (`harvestapi/linkedin-profile-scraper`), tested on 2 people: it runs on a free Apify plan, takes
-the profile ids of a Sales Navigator import, answers in 5 seconds and costs $0.004 per profile. It showed that two
-"Founding GTM" were full-time with one position each. One of them was a former GTM engineer.
-
-The New York run (2026-11-18, 4 companies kept): 2 posts named the contact ("you'll report to our
-Head of Growth", a head of growth in a company of 24), 2 pointed at the founders. Confirmed contacts were created
-one by one in the working audience. That audience held 194 people by then, 9 of them leads of the day: the rest came
-from the imports.
-
-The first run of the agent, on 4 companies: one Sales Navigator search can hold two companies, so one import. It
-took 6 to 9 minutes to arrive. In 2 companies out of 4 the title named by the post did not exist on LinkedIn. The
-lists also held investors, assistants and a namesake company: the ranking of step 3 is needed every time.
