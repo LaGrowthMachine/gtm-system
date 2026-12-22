@@ -81,4 +81,4 @@ https://github.com/LaGrowthMachine/gtm-system.
 
 ---
 
-Performance skill · version 0.1.5 · maintained by La Growth Machine.
+Performance skill · version 0.1.6 · maintained by La Growth Machine.

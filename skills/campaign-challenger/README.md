@@ -93,4 +93,4 @@ Topics: campaign benchmark, sequence audit, cold email audit, pressure-test sequ
 
 ---
 
-Campaign Challenger · version 1.0.0 · maintained by La Growth Machine.
+Campaign Challenger · version 1.0.1 · maintained by La Growth Machine.

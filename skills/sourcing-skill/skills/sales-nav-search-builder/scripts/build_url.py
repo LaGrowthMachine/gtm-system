@@ -303,7 +303,7 @@ TEST_CASES = [
             "filters": [
                 {
                     "type": "FIRST_NAME",
-                    "values": [{"text": "brice", "selectionType": "INCLUDED"}],
+                    "values": [{"text": "alex", "selectionType": "INCLUDED"}],
                 },
                 {"type": "RECENTLY_CHANGED_JOBS", "toggle": True},
                 {"type": "POSTED_ON_LINKEDIN", "toggle": True},
@@ -314,7 +314,7 @@ TEST_CASES = [
         "expected_filters": (
             "(filters:List("
             "(type:FIRST_NAME,values:List("
-            "(text:brice,selectionType:INCLUDED))),"
+            "(text:alex,selectionType:INCLUDED))),"
             "(type:RECENTLY_CHANGED_JOBS,values:List("
             "(id:RPC,text:Changed%20jobs,selectionType:INCLUDED))),"
             "(type:POSTED_ON_LINKEDIN,values:List("
