@@ -49,7 +49,7 @@ The MCP gives Claude direct access to the user's LGM workspace. No copy-paste, n
 
 **Campaigns — build / edit**
 - `get_sequence_graph_guide` — how to write a sequence graph (bricks, arrows, delays); read it before building one
-- `create_campaign_with_sequence` — create a draft campaign from a sequence graph (Pro, Ultimate and trial; on Basic it is refused, duplicate instead)
+- `create_campaign_with_sequence` — create a draft campaign from a sequence graph (Pro and Ultimate; on Basic and during the trial it is refused, duplicate instead)
 - `validate_campaign_sequence` — check a graph before creating the campaign
 - `get_campaign_sequence` / `replace_campaign_sequence` — read the graph of a campaign, replace the graph of a draft (needs `expectedSequenceModifiedAt`)
 - `duplicate_campaign` — clone an existing campaign into a draft as the starting point for a new one
