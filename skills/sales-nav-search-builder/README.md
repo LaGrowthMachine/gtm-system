@@ -99,4 +99,4 @@ Topics: LinkedIn prospecting, Sales Navigator URL, Sales Nav search, boolean sea
 
 ---
 
-Sales Nav Search Builder · version 1.0.0 · maintained by La Growth Machine.
+Sales Nav Search Builder · version 1.0.1 · maintained by La Growth Machine.

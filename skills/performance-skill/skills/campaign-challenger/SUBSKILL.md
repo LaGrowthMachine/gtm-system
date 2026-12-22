@@ -143,8 +143,8 @@ Call `visualize:show_widget` with:
 - `{RECAP_ROWS}` — read-only `<tr>` rows recapping the benchmark headlines. 3–5 rows, label / value, e.g.:
   - `Verdict` · `Adapt` (or `Continue` / `Stop`)
   - `Absolute score` · `6 / 10 (threshold 7)`
-  - `Top performer in cohort` · `Allbound_Creators (45% reply)`
-  - `Closest match in cohort` · `Erwann_HPI_Engagers (14% reply)`
+  - `Top performer in cohort` · `Webinar_Attendees_Q3 (45% reply)`
+  - `Closest match in cohort` · `Post_Engagers_EN (14% reply)`
   - `Biggest gap` · `Meeting ask on T1` (or the lowest-scoring dimension)
   
   Use the same row template as the recap pattern:
