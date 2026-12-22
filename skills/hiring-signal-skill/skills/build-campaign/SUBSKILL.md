@@ -28,7 +28,8 @@ Input: the approved outline (its channels, its number of touches, their order, t
 
 1. **Start from what the user already runs.** Call `list_campaigns`. For the plausible candidates, read the workflow
    with `get_campaign_sequence` and compare: same channels, a step count and an order close to the outline. Prefer a
-   campaign whose messages already use custom attributes: it was built for per-lead copy. A new user starts from a
+   campaign whose messages already use custom attributes: it was built for per-lead copy. In the lead versions
+   output, each step then holds the fallback text of its message instead of its attribute. A new user starts from a
    catalog model (`list_public_campaigns`, then `get_public_campaign_sequence`):
 
    | Channel mix | Catalog model |
@@ -69,7 +70,7 @@ Input: the approved outline (its channels, its number of touches, their order, t
 1. **Reconcile.** Compare the steps of the campaign (`get_campaign_steps`) with the outline. If they match one to one,
    go on. If they do not (a duplicate that could not be reshaped), say what differs and offer the options: fit the
    strongest touches into the steps that exist, ask the agent's writing step for the missing messages
-   (`write-sequence`, or the outline for a hiring campaign) or let the user change the structure in the app. Never
+   (the step that wrote the sequence, or the outline for a hiring campaign) or let the user change the structure in the app. Never
    cram messages into the wrong steps. Never drop a touch without saying it.
 2. **Confirm before the first write** if the sequence was not already shown with its messages: it changes the user's
    workspace.
@@ -80,10 +81,15 @@ Input: the approved outline (its channels, its number of touches, their order, t
    - a **call step**: `add_campaign_step_message` with `script` (plain text, 1500 characters at most);
    - a step that has a message (a duplicate): `edit_campaign_message`.
 4. **Fill each step according to the mode** of the outline:
-   - **Personalised**: the step holds only its attribute, `<p><var name="customAttribute2"/></p>`. Give it the
-     fallback version as default: `<var name="customAttribute2" default="the fallback message"/>` (accepted by the
-     MCP, checked 2026-11-25), so a lead with no value still gets a full message. An email whose subject changes per
-     lead gets its subject attribute the same way in `subjectNewHtml`.
+   - **Personalised, in lead versions** (the default output of the agent, on a draft): the step holds the fallback
+     text of its message, `<var name="firstname"/>` as the only variable. Each lead's own message is written later
+     as its lead version (`write-lead-messages`), over this shared text.
+   - **Personalised, in custom attributes** (Basic, a campaign that runs, or steps that already hold attributes):
+     the step holds only its attribute, `<p><var name="customAttribute2"/></p>`. Give it the fallback version as
+     default: `<var name="customAttribute2" default="the fallback message"/>` (accepted by the MCP, checked
+     2026-11-25), so a lead with no value still gets a full message. An email whose subject changes per lead gets
+     its subject attribute the same way in `subjectNewHtml`.
+   The calling agent says which output it chose. When it says nothing, ask: never guess the output.
    - **Template**: the final text of the outline, with `<var name="firstname"/>` as the only variable.
    When the copy already has messages, mirror the variable names it uses (`get_campaign_messages`). A catalog copy
    has none: use the names above.

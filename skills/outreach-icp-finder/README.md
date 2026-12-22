@@ -101,4 +101,4 @@ Topics: ideal customer profile, ICP analysis, reply rate by segment, who replies
 
 ---
 
-Outreach ICP Finder · version 1.0.0 · maintained by La Growth Machine.
+Outreach ICP Finder · version 1.0.1 · maintained by La Growth Machine.

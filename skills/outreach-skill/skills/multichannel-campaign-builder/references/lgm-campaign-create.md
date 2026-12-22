@@ -75,10 +75,10 @@ The server **validates and rejects malformed `newHtml`**: if a write is rejected
 
 ### Getting the variable names right
 
-The rule is **verbatim**: `<var name="X"/>` uses the exact token from `{{X}}`. `{{firstname}}` → `<var name="firstname"/>`, `{{companyName}}` → `<var name="companyName"/>`, `{{customAttribute2}}` → `<var name="customAttribute2"/>` (custom attributes are lowercase `customAttribute`, not `CustomAttribute`). Do not rename or shorten the token. A personalised step holds only its attribute with the fallback version as default: `<p><var name="customAttribute2" default="the fallback message"/></p>`.
+The rule is **verbatim**: `<var name="X"/>` uses the exact token from `{{X}}`. `{{firstname}}` → `<var name="firstname"/>`, `{{companyName}}` → `<var name="companyName"/>`, `{{customAttribute2}}` → `<var name="customAttribute2"/>` (custom attributes are lowercase `customAttribute`, not `CustomAttribute`). Do not rename or shorten the token. A personalised step in custom attributes holds only its attribute with the fallback version as default: `<p><var name="customAttribute2" default="the fallback message"/></p>`. In lead versions it holds the fallback text itself, and each lead's version is written over it later.
 
 When you fill a duplicated campaign, call `get_campaign_messages` first: its `newHtml` shows the exact `<var name="…"/>` tokens already valid in this account. Mirror them.
 
 ## Fallback without the campaign tools
 
-If the LGM MCP is not connected, or the campaign tools aren't available, do not attempt any of this: deliver the sequence as copyable code blocks (each step with its channel, its delay and its condition) and use the manual handoff (set it up in the LGM app). See the handoff in `SKILL.md`.
+If the LGM MCP is not connected, or the campaign tools aren't available, do not attempt any of this: deliver the sequence as copyable code blocks (each step with its channel, its delay and its condition) and use the manual handoff (set it up in the LGM app). See the manual handoff of the skill this file belongs to.

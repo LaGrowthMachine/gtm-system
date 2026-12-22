@@ -11,11 +11,15 @@
 | Signal | <the reason to write to these people now> |
 | Channel mix | <LinkedIn + email / email only / LinkedIn only> |
 | Mode | <personalised (a message per lead) / template (same message, {{firstname}} only)> |
+| Output | <lead versions (Trial, Pro, Ultimate) / custom attributes (Basic, or leads added to a running campaign)> |
 | Outline | <"written below", or the validated outline this campaign follows> |
 | Template | <the campaign duplicated: a model campaign or a catalog template> |
 | La Growth Machine campaign id | <id> |
 | Audience name | <name>. Say "not attached yet" for a new campaign, until the first push. |
 | Language | <EN / FR> |
+| Sender | <the identity that sends, as named in La Growth Machine> |
+| Period | <a hiring or signal campaign: how far back to read, for example the last month> |
+| Company size | <the headcount range asked of the user, and what it leaves out; "none" if the user set no limit> |
 | Routine approved | <no / yes, with the date> |
 | Push while the campaign runs | <no / yes> |
 
@@ -25,7 +29,8 @@ Plain lists the agent reads before sorting leads and updates after each answer. 
 
 | List | Entries |
 |---|---|
-| Titles that count | <for example: GTM Engineer, Senior GTM Engineer> |
+| Roles posted | <a hiring campaign only: the roles whose job posts are the signal, for example: SDR, Sales Development Representative> |
+| Titles that count | <the people written to. In a hiring campaign, those who own the hire, for example: Head of Sales, VP Sales, founder> |
 | Neighboring titles that count | <decided with the user, for example: RevOps Manager> |
 | Titles that do not count | <for example: Marketing Execution Manager> |
 | Companies to exclude | <own company, competitors, customers> |

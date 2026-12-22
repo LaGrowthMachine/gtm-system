@@ -36,8 +36,7 @@ Feeding an existing campaign, two ways:
 | A list pasted in the chat | **File** (same rules) |
 
 No source yet → ask for one, in one question. A target with no list ("find me Heads of Sales in SaaS") is a search
-to build first: when this pack has `{SKILL_BASE}/skills/sales-nav-search-builder`, build it with the user; otherwise say that
-another La Growth Machine skill, Sourcing skill, does it.
+to build first: another La Growth Machine skill, Sourcing skill, builds it, or take the Sales Navigator search URL the user builds.
 
 ## Step 2. Read or import
 
@@ -55,7 +54,7 @@ campaigns of an audience: compare its id with `audience.id` in `list_campaigns {
 (25 per page) until every running campaign is read.
 
 `list_audiences` returns every audience of the workspace (80 KB or more): the result can exceed what the tool shows
-and land in a file. Search the name in it (in Claude Code, `grep` the saved file); never read it all. Once you have
+and land in a file. Search the name in it (a text search of the saved file, with whatever search tool your client has); never read it all. Once you have
 an audience id, use `get_audience` with it rather than `list_audiences` again.
 
 ### LinkedIn search, post engagers, event attendees
@@ -97,7 +96,7 @@ For leads that came from a file, look each one up with `search_lead` (LinkedIn U
 anything is written for them. Note for each: already in the workspace (with its `leadId`), already in a campaign,
 already contacted. Leads from an LGM audience or an import already carry their `leadId`.
 
-On more than 100 leads, look up the ones kept by the sort only (`icp-fit` comes first).
+On more than 100 leads, this check runs after the sort (`icp-fit`), on the leads it keeps only. Say it when you hand the list over.
 
 ## Output
 

@@ -100,4 +100,4 @@ Topics: LinkedIn post outreach, post engagers campaign, scrape post likers, scra
 
 ---
 
-Post to Campaign · version 1.0.1 · maintained by La Growth Machine.
+Post to Campaign · version 1.0.2 · maintained by La Growth Machine.

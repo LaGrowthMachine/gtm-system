@@ -1,6 +1,6 @@
 ---
 name: personalize
-description: "Shared sub-skill, personalised mode only. Writes the whole message of each step for each lead, in natural words, from the frame of the outline and what is known about the lead, stores each in its custom attribute, and says which branch or fallback was used. Pushes nothing."
+description: "Shared sub-skill, personalised mode only. Writes the whole message of each step for each lead (or each group of leads), in natural words, from a frame (the outline of the campaign file, or the shared message of the step) and what is known about the lead. Two outputs: custom attributes, with a fallback for every lead, or lead versions, where a lead with no usable fact keeps the shared message on a campaign the user hands over, or gets the message of its group while an agent builds a sequence. Says which branch, fact or fallback was used. Writes nothing into La Growth Machine."
 ---
 
 # Write the messages per lead
@@ -8,6 +8,24 @@ description: "Shared sub-skill, personalised mode only. Writes the whole message
 In these campaigns the message is no longer an attribute of the campaign, it is an attribute of the lead. The
 campaign file holds the outline and its branches. This skill picks the branch of each lead, then writes each message
 for that lead and checks it.
+
+## Two outputs
+
+The caller says which one. When it says nothing, ask: neither is a default here. The agents default to lead versions on a draft.
+
+| | Custom attributes | Lead versions |
+|---|---|---|
+| Used by | outreach and hiring-signal when the leads join a campaign that runs, personalized-message on Basic | personalized-message on Trial, Pro and Ultimate, on its own or called by outreach and hiring-signal on a draft. outreach and hiring-signal alone, when personalized-message is not installed |
+| The frame | The outline of the campaign file | The shared message of the step, the user's brief and the plan the user approved (`get_campaign_messages`). When the step shows only a custom attribute, the value of that attribute for the lead. No campaign file |
+| A lead with no usable fact | The fallback branch: every attribute is filled | On a campaign the user hands over: no version, the lead keeps the shared message. Count it and say it. While outreach or hiring-signal build a sequence: the message of its group (the angle of the goal for its persona), written as its version. The first name, the company or the job title alone is not a usable fact |
+| A lead already in another campaign | Left out: its attributes would be overwritten | Kept: the version belongs to this campaign |
+| Email subject | An attribute, when the outline has one | Per email step, except a follow-up in the same thread |
+| Writing by group | Not used | One text per group, the same version for each lead of the group |
+| Format | Text, line breaks as `<br/>` | `newHtml`, as `{SKILL_BASE}/skills/write-lead-messages` describes |
+| Where the facts used go | The review attribute (step 10) | The table shown to the user. No attribute is written |
+
+In the lead versions output, read "the outline" below as "the frame" of this table, and "the fallback" as "no
+version". Steps 1, 2, 9, 10 and 11 say what changes.
 
 ## What is fixed and what is yours
 
@@ -26,8 +44,8 @@ A message that reads as a filled template has failed, even when every fact in it
 
 The source is what the signal gave: a job post, a website, a reply.
 
-- **Say it the way a person would after reading it.** "Saw you're hiring a GTM Engineer to turn your GTM strategy into
-  signal-based playbooks", not a sentence lifted from the post.
+- **Say it the way a person would after reading it.** "Saw you're hiring a Head of Partnerships to open the German
+  market", not a sentence lifted from the post.
 - **Talk to the lead.** "You're hiring", "your reps", "your stack". Not "[company] is hiring".
 - **Name the role in its short spoken form.** "A founding RevOps", not "Founding RevOps Lead". After the first
   message, "your new hire" or "they" is enough.
@@ -58,10 +76,15 @@ The source is what the signal gave: a job post, a website, a reply.
 
 1. **Read the campaign file and its outline**, in full. Every custom attribute must have an outline for every branch, including
    the fallback branch. If one is missing, stop: ask in a session, say it in the recap in a routine.
+   Lead versions: read the shared message of each step to write and the plan the user approved instead.
 2. **Leave out the leads the campaign cannot write to**: another language than the campaign. Also a lead already in
-   another campaign of the workspace (its custom attributes would be overwritten). Count them.
+   another campaign of the workspace (its custom attributes would be overwritten), in the custom attributes output
+   only. Count them.
 3. **Pick the branch of each lead**, with the rule of the campaign file, from facts only. Take the first branch that
    applies. When no branch applies, take the fallback.
+   Lead versions: the branch rule of the campaign file picks no text. A version is written for a step, whichever
+   branch of the sequence it sits in, and the conditions of the campaign still decide which steps the lead
+   receives. Take the group of the lead from the plan the user approved, or write for the lead alone.
 4. **Gather the facts of the lead**: what the frame of each message needs, from the source. Note where each comes
    from.
    **Then check the cases of the outline** (its section "Cases", when it has one). For a job post: look in the post and on the
@@ -80,10 +103,11 @@ The source is what the signal gave: a job post, a website, a reply.
    (`[`, `{{`, `<var`), only the claims the campaign file allows, the rules of the campaign, the house style of
    `copywriting`.
 9. **If a message fails**: rewrite it twice at most with the reason, then take the fallback branch. Never leave an
-   attribute empty.
-10. **Write the review attribute**: the branch, the source and its date, the facts used. It is never shown in a
+   attribute empty. Lead versions: after two rewrites, the lead gets no version on this step. Say it.
+10. **Write the review attribute** (custom attributes only; for lead versions, put it in the table): the branch, the
+    source and its date, the facts used. It is never shown in a
     message. It is what tells, in La Growth Machine, why this lead got this message.
-11. **Fill every custom attribute of the campaign for every lead**, even those a lead will not use. An attribute
+11. **Custom attributes only: fill every custom attribute of the campaign for every lead**, even those a lead will not use. An attribute
     left empty can keep a value from another campaign.
 
 ## Output
@@ -102,7 +126,7 @@ the writing.
 ## Never
 
 - Never change what a message offers, add a claim or invent a branch. Report what is missing instead.
-- Never write into La Growth Machine or into a file. `push-leads` does the push.
+- Never write into La Growth Machine or into a file. `push-leads` pushes the attributes, `write-lead-messages` writes the versions.
 - Never cite something the lead did not make public.
 
 ## To verify on a real account

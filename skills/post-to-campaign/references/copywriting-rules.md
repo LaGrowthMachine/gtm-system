@@ -75,7 +75,7 @@ Forbidden openers: starting with a question, starting with "I", starting with a 
 
 ## Personalization variables (V1)
 
-Use only standard scraped fields the audience import provides: `firstname`, `lastname`, `company`, `jobTitle`. Do not invent custom-attribute variables in V1. The copy adapts to the post's idea in the plain text, not through per-lead custom attributes.
+Use only standard scraped fields the audience import provides: `firstname`, `lastname`, `companyName`, `jobTitle` (in the copy: `{{firstname}}`, `{{companyName}}`). Do not invent custom-attribute variables in V1. The copy adapts to the post's idea in the plain text, not through per-lead custom attributes.
 
 When writing to LGM, these become `<var name="firstname"/>` etc. (see `lgm-campaign-create.md` for the `newHtml` format).
 

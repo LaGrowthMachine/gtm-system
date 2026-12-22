@@ -3,7 +3,7 @@
 > v1.0 (2026-11-18). The format the Buying Signal Detector bot of Apify uses to hand its search over to the Hiring
 > Signal skill. Any sourcing agent can use it.
 
-The file names people. It lives on the machine of the agent that writes it. In this repository its only place is `local/`. **Never in Git.**
+The file names people. It lives on the machine of the agent that writes it. Its only place is a working folder that is never shared (`local/` of the project). **Never in Git.**
 
 One JSON file per run, for example `handoffs/hiring-signal-2026-11-18.json`. A CSV does not fit: the full text of a
 post is too long for a cell.

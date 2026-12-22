@@ -14,17 +14,17 @@ agent sets it up with your offer.
 | Claude (claude.ai or the desktop app) | Settings → Capabilities → Skills → Upload skill → pick this zip. |
 | Cowork | Same as Claude: upload the zip as a skill. |
 | Claude Code | Unzip into `~/.claude/skills/` so you get `~/.claude/skills/hiring-signal-skill/SKILL.md`. |
-| Another agent (Cursor, ChatGPT, Codex…) | Unzip it anywhere and tell your agent: "Read hiring-signal-skill/SKILL.md and follow it." Connect the same tools in that agent. |
+| Another agent (Grok, Cursor, ChatGPT, Codex…) | Unzip it anywhere and tell your agent: "Read hiring-signal-skill/SKILL.md and follow it." Connect the same tools in that agent. |
 
 ## 2. Connect
 
-| Connector | Needed for | Claude / Cowork | Claude Code |
-|---|---|---|---|
-| La Growth Machine MCP | Required: the campaign, Sales Navigator, the push | Settings → Connectors → Add custom connector → `https://mcp.lagrowthmachine.com` | `claude mcp add --transport http lgm https://mcp.lagrowthmachine.com` |
-| Apify MCP | Required: the LinkedIn job posts and the company websites | Settings → Connectors → Add custom connector → `https://mcp.apify.com` | `claude mcp add --transport http apify https://mcp.apify.com` |
-| Web search of your client | Required: the career pages (Welcome to the Jungle, Teamtailor, Ashby, Greenhouse…) | On by default in Claude | On by default |
-| Firecrawl | Optional: a fallback to read a company website or a career page | Settings → Connectors → the Firecrawl MCP | The `firecrawl` command line |
-| Python 3 and a `.env` file | Optional: email enrichment (step 5) with the Apify lead finder | Your client's secrets for the two keys | `.env` next to the script |
+| Connector | Needed for | Claude / Cowork | Claude Code | Another agent |
+|---|---|---|---|---|
+| La Growth Machine MCP | Required: the campaign, Sales Navigator, the push | Settings → Connectors → Add custom connector → `https://mcp.lagrowthmachine.com` | `claude mcp add --transport http lgm https://mcp.lagrowthmachine.com` | Add `https://mcp.lagrowthmachine.com` as an MCP server in its settings |
+| Apify MCP | Required: the LinkedIn job posts and the company websites | Settings → Connectors → Add custom connector → `https://mcp.apify.com` | `claude mcp add --transport http apify https://mcp.apify.com` | Add `https://mcp.apify.com` as an MCP server |
+| Web search of your client | Required: the career pages (Welcome to the Jungle, Teamtailor, Ashby, Greenhouse…) | On by default in Claude | On by default | Its own web tools, when it has them |
+| Firecrawl | Optional: a fallback to read a company website or a career page | Settings → Connectors → the Firecrawl MCP | The `firecrawl` command line | The Firecrawl MCP, or the `firecrawl` command line when it has a shell |
+| Python 3 and a `.env` file | Optional: email enrichment (step 5) with the Apify lead finder | Your client's secrets for the two keys | `.env` next to the script | `.env` next to the script, when it has a shell |
 
 Both ask you to sign in the first time. **A free Apify account is enough to test**: the free plan gives a monthly
 credit. **There is no API key to paste in the chat.**
@@ -46,8 +46,8 @@ run, and the free plan's monthly credit covers a test. A La Growth Machine accou
 
 Say, for example:
 
-- "Create a campaign for the companies hiring SDRs." The first time, no campaign exists: the agent builds one from
-  the validated outline (as a draft), then feeds it.
+- "Create a campaign for the companies hiring SDRs." The first time, no campaign exists: the agent builds one from the
+  outline offered as a base, or from your own sequence if you give one (as a draft), then feeds it.
 - "Find the companies hiring a Head of Growth in Paris." It finds the campaign that covers this role and feeds it.
 - "Add 10 leads to the campaign <name>."
 
@@ -67,11 +67,13 @@ sender). It never holds lead data.
 
 | Step | What it does | It stops to ask you |
 |---|---|---|
-| 0 | Finds the campaign that covers your brief, or builds one from the outline | If two campaigns fit, or on any doubt. Before building. |
+| 0 | Finds the campaign that covers your brief, or builds one from your sequence or the outline | If two campaigns fit, or on any doubt. Before building. |
 | 1 to 4 | Job posts, each company's website, the right person, leaves out who is already contacted | Only on doubts |
 | 5 | Finds the emails | Yes, on the credits (5 La Growth Machine credits per lead) |
-| 6 and 7 | Writes the messages and shows you the table | Yes, you approve the table |
+| 6 and 7 | Writes each lead's messages from the job post and the website, and shows you the table. With the Personalized Message skill installed, hands it this step | Yes, you approve the table |
 | 8 | Pushes the leads into the audience | No, once the table is approved |
+| 9 | Attaches the audience to a new campaign, once | Yes |
+| 10 | Writes each lead's approved messages into the draft as their own version of the step, then reads them back | No |
 
 Guardrails: it never launches a campaign, announces costs and stops at 50 La Growth Machine credits per run, writes
 to the person who owns the problem (never HR), and keeps files that name people in `local/` only.
@@ -89,4 +91,4 @@ https://github.com/LaGrowthMachine/gtm-system for anything in the agent itself.
 
 ---
 
-Hiring Signal skill · version 0.4.1 · maintained by La Growth Machine.
+Hiring Signal skill · version 0.7.0 · maintained by La Growth Machine.
